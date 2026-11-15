@@ -1,37 +1,23 @@
 "use client";
 
 import styles from "./AboutTeamGrid.module.css";
-import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { getTeam } from "../../services/getTeam";
 import { TeamMember } from "../../types";
 import Link from "next/link";
 import Image from "next/image";
 import EasyWeekIntegration from "@/components/EasyWeekIntegration";
 
-export default function AboutTeamGrid() {
-  const [team, setTeam] = useState<TeamMember[]>([]);
-  const [loading, setLoading] = useState(true);
-  const { t, i18n } = useTranslation();
-  const locale = i18n.language;
-
-  useEffect(() => {
-    getTeam(locale).then((result) => {
-      setTeam(result);
-      setLoading(false);
-    })
-  }, [locale]);
+export default function AboutTeamGrid({
+  team,
+}: {
+  team: TeamMember[];
+}) {
+  const { t } = useTranslation();
 
   return (
     <div className={styles.container}>
       <EasyWeekIntegration employees={team} />
-      {loading ? (
-        <div className={styles.grid}>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className={styles.skeletonCard}></div>
-          ))}
-        </div>
-      ) : team.length > 0 ? (
+      {team.length > 0 ? (
         <div className={styles.grid}>
           {team.map((member) => (
             <div key={member.id} className={styles.cardWrapper}>

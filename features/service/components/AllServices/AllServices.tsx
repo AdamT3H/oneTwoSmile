@@ -5,17 +5,17 @@ import styles from "./AllServices.module.css";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
 import { Service, Category } from "../../types";
-import getCategories from "../../services/getCategories";
-import getServices from "../../services/getServices";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EasyWeekIntegration from "@/components/EasyWeekIntegration";
 
-export default function AllServices() {
+export default function AllServices({
+  services,
+  categories,
+}: {
+  services: Service[];
+  categories: Category[];
+}) {
   const [expandedServices, setExpandedServices] = useState<Record<number, boolean>>({});
-  const [services, setServices] = useState<Service[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [servicesloading, setServicesLoading] = useState(true);
-  const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
 
@@ -70,34 +70,34 @@ export default function AllServices() {
     return t("priceNotAvailable");
   };
 
-  useEffect(() => {
-    getCategories()
-      .then((res) => setCategories(res.categories))
-      .catch((err) => console.error("Error fetching categories:", err))
-      .finally(() => setCategoriesLoading(false))
-  }, []);
+  // useEffect(() => {
+  //   getCategories()
+  //     .then((res) => setCategories(res.categories))
+  //     .catch((err) => console.error("Error fetching categories:", err))
+  //     .finally(() => setCategoriesLoading(false))
+  // }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    setServicesLoading(true);
+  // useEffect(() => {
+  //   let cancelled = false;
+  //   setServicesLoading(true);
 
-    getServices(selected)
-      .then((res) => {
-        if (!cancelled) {
-          setServices(res.services);
-        }
-      })
-      .catch((err) => console.error("Error fetching data:", err))
-      .finally(() => {
-        if (!cancelled) {
-          setServicesLoading(false);
-        }
-      });
+  //   getServices(selected)
+  //     .then((res) => {
+  //       if (!cancelled) {
+  //         setServices(res.services);
+  //       }
+  //     })
+  //     .catch((err) => console.error("Error fetching data:", err))
+  //     .finally(() => {
+  //       if (!cancelled) {
+  //         setServicesLoading(false);
+  //       }
+  //     });
 
-    return () => {
-      cancelled = true;
-    };
-  }, [selected]);
+  //   return () => {
+  //     cancelled = true;
+  //   };
+  // }, [selected]);
 
   useEffect(() => {
     const el = listRef.current;
@@ -111,7 +111,7 @@ export default function AllServices() {
       el.removeEventListener("scroll", updateArrows);
       window.removeEventListener("resize", updateArrows);
     };
-  }, [updateArrows, categories, categoriesLoading]);
+  }, [updateArrows, categories]);
 
   const toggleExpand = (id: number) => {
     setExpandedServices((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -135,35 +135,21 @@ export default function AllServices() {
         </button>
 
         <div className={styles.options} ref={listRef}>
-          {categoriesLoading ? (
-            <div className={styles.sceletonOptions}>
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className={styles.sceletonOption}></div>
-              ))}
+          <div
+            className={`${styles.option} ${selected === null ? styles.active : ""}`}
+            onClick={() => selectCategory(null)}
+          >
+            {t("all")}
+          </div>
+          {categories.map((cat) => (
+            <div
+              key={cat.id}
+              className={`${styles.option} ${selected === cat.id ? styles.active : ""}`}
+              onClick={() => selectCategory(cat.id)}
+            >
+              {getTranslatedText(cat.name, cat.name_ENG, cat.name_PL)}
             </div>
-          ) : (
-            <>
-              <div
-                className={`${styles.option} ${
-                  selected === null ? styles.active : ""
-                }`}
-                onClick={() => selectCategory(null)}
-              >
-                {t("all")}
-              </div>
-              {categories.map((cat) => (
-                <div
-                  key={cat.id}
-                  className={`${styles.option} ${
-                    selected === cat.id ? styles.active : ""
-                  }`}
-                  onClick={() => selectCategory(cat.id)}
-                >
-                  {getTranslatedText(cat.name, cat.name_ENG, cat.name_PL)}
-                </div>
-              ))}
-            </>
-          )}
+          ))}
         </div>
 
         <button
@@ -180,11 +166,7 @@ export default function AllServices() {
       </div>
 
       <div className={styles.servicesList}>
-        {servicesloading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className={styles.skeletonCard}></div>
-          ))
-        ) : services.length > 0 ? (
+        {services.length > 0 ? (
           services.map((service) => (
             <div key={service.id} className={styles.serviceCard}>
               <div className={styles.detailsWrapper}>
