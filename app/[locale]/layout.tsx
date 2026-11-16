@@ -37,6 +37,46 @@ export default async function LocaleLayout({
           src="https://widget.easyweek.io/widget.js"
           strategy="beforeInteractive"
         />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Dentist",
+              "@id": "https://www.onetwosmile.org/#dentist",
+              name: "One Two Smile",
+              url: "https://www.onetwosmile.org",
+              telephone: "+380974774749",
+              image: "https://www.onetwosmile.org/logo.png",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Львів",
+                addressCountry: "UA"
+              },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                  ],
+                  opens: "09:00",
+                  closes: "21:00",
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: "Saturday",
+                  opens: "10:00",
+                  closes: "17:00",
+                },
+              ],
+            })
+          }}
+        />
   
         <TranslationsProvider
           resources={resources}
