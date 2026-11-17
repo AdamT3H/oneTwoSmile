@@ -61,7 +61,7 @@ export default function Header() {
               {t("ourTeam")}
             </Link>
             <h1 className={styles.burgerOptionsTeam}>|</h1>
-            <Link
+            {/* <Link
               href={localizedPath("/shop")}
               className={`${styles.burgerOptionsShop} ${
                 pathname.includes("/shop")
@@ -70,8 +70,8 @@ export default function Header() {
               }`}
             >
               {t("shop")}
-            </Link>
-            <h1 className={styles.burgerOptionsShop}>|</h1>
+            </Link> */}
+            {/* <h1 className={styles.burgerOptionsShop}>|</h1> */}
             <Link
               href={localizedPath("/service")}
               className={`${styles.burgerOptionsService} ${
@@ -82,7 +82,7 @@ export default function Header() {
             >
               {t("services")}
             </Link>
-            <h1 className={styles.burgerOptionsService}>|</h1>
+            {/* <h1 className={styles.burgerOptionsService}>|</h1> */}
 
             <a
               href="tel:+380974774749"
@@ -164,13 +164,13 @@ export default function Header() {
           >
             {t("main")} 
           </Link>
-          <Link
+          {/* <Link
             href={localizedPath("/shop")}
             onClick={() => setMoreOptionsVisible((prev) => !prev)}
             className={styles.optionShop}
           >
             {t("shop")}
-          </Link>
+          </Link> */}
           <Link
             href={localizedPath("/ourTeam")}
             onClick={() => setMoreOptionsVisible((prev) => !prev)}
@@ -191,13 +191,6 @@ export default function Header() {
             className={styles.optionService}
           >
             {t("services")}
-          </Link>
-          <Link
-            href={localizedPath("/policy")}
-            onClick={() => setMoreOptionsVisible((prev) => !prev)}
-            className={styles.optionAbout}
-          >
-            {t("policy")}
           </Link>
         </div>
       </div>

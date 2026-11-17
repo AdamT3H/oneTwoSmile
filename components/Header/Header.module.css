@@ -68,6 +68,7 @@
     gap: 4px;
     align-items: center;
     justify-content: center;
+    display: none;
 }
   
 .burgerOptionsMain:hover, 
@@ -259,65 +260,45 @@
     margin-bottom: 30px;
 }
 
-
-@media (max-width: 1382px) {
-    .burger > .burgerOptionsService {
+@media (max-width: 1000px) {
+    /* ховаємо всі пункти меню і роздільники */
+    .burger > a:not(.phoneIcon),
+    .burger > h1 {
         display: none;
     }
 
-    .moreOptionsContainer > .optionService {
+    /* показуємо всі пункти в випадаючому меню */
+    .moreOptionsContainer > a {
         display: block;
     }
-}
 
-@media (max-width: 1250px) {
-    /* .burger > .burgerOptionsMed {
-      display: none;
-    } */
-
-    .burger > .burgerOptionsShop {
-        display: none;
+    /* кнопка "Ще" */
+    .burgerOptionsMore {
+        display: flex;
     }
 
-    /* .moreOptionsContainer > .optionMed {
-        display: block;
-    } */
-
-    .moreOptionsContainer > .optionShop {
-        display: block;
-    }
-}
-
-@media (max-width: 1094px) {
-    .burger > .burgerOptionsTeam, .burgerOptionsMain, .burgerOptionsMainDecor {
-      display: none !important;
+    /* телефон-іконка замість блоку info */
+    .phoneIcon {
+        display: flex;
     }
 
     .info {
-        display: none !important;
+        display: none;
     }
 
-    .moreOptionsContainer > .optionMain, .optionTeam {
-        display: block !important;
-    }
-
-    .burger{
-        right: 0; /* Розташувати правий край елемента у правого краю контейнера */
-        transform: none; /* Вимкнути зміщення */
+    /* бургер притискаємо вправо */
+    .burger {
+        right: 0;
         left: auto;
+        transform: none;
         width: fit-content;
         overflow: visible;
-    }
-
-    .phoneIcon {
-        display: flex;
     }
 }
 
 @media (max-width: 580px) {
     .container{
         padding:20px 20px 20px 20px;
-        /* height: 150px; */
     }
 
     .logo{

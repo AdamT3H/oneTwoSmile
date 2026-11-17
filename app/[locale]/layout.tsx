@@ -4,9 +4,11 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import Script from "next/script";
 import TranslationsProvider from "@/components/TranslationsProvider";
-import { GoogleTagManager } from "@next/third-parties/google";
 import { Montserrat } from "next/font/google";
 import initTranslations from "../i18n";
+import { CookieConsentProvider } from "@/components/CookieConsent/CookieConsentProvider";
+import CookieConsentBanner from "@/components/CookieConsent/CookieConsentBanner";
+import ConsentGate from "@/components/CookieConsent/CookieConsentGate";
 
 const montserrat = Montserrat({
   subsets: ["latin", "cyrillic"],
@@ -24,13 +26,10 @@ export default async function LocaleLayout({
 
   const { locale } = await params;
 
-  const { resources } = await initTranslations(locale, ["header", "footer"]);
+  const { resources } = await initTranslations(locale, ["header", "footer", "cookieConsent"]);
 
   return (
     <html lang={locale} className={montserrat.variable}>
-      {process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_GTM_ID && (
-        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-      )}
 
       <body>
         <Script
@@ -81,12 +80,18 @@ export default async function LocaleLayout({
         <TranslationsProvider
           resources={resources}
           locale={locale}
-          namespaces={["header", "footer"]}
+          namespaces={["header", "footer", "cookieConsent"]}
         >
-          <Header />
-          <EasyWeekIntegration />
-          {children}
-          <Footer />
+          <CookieConsentProvider>
+            <ConsentGate />
+
+            <Header />
+            <EasyWeekIntegration />
+            {children}
+            <Footer />
+
+            <CookieConsentBanner/>
+          </CookieConsentProvider>
         </TranslationsProvider>
       </body>
     </html>

@@ -102,9 +102,18 @@ export default function Footer() {
             />
           </Link>
         </div>
-        <Link href={`/${locale}/policy`} className={styles.policyLink}>
-          {t("policy")}
-        </Link>
+        <div className={styles.legalLinks}>
+          <Link href={`/${locale}/privacyPolicy`} className={styles.policyLink}>
+            {t("privacyPolicy")}
+          </Link>
+          <button
+            type="button"
+            className={`${styles.policyLink} ${styles.cookieButton}`}
+            onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+          >
+            {t("cookieSettings")}
+          </button>
+        </div>
       </div>
     </div>
   );

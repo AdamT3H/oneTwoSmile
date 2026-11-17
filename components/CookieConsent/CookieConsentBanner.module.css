@@ -1,0 +1,145 @@
+.overlay {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    width: 360px;
+    max-width: calc(100vw - 40px);
+}
+  
+.banner {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.15);
+}
+  
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+  
+.description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666;
+}
+  
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+  
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+  
+.checkbox {
+    margin-top: 3px;
+    accent-color: #636363;
+}
+  
+.optionText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+  
+.optionTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+}
+  
+.optionDescription {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #777;
+}
+  
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+  
+.buttonPrimary,
+.buttonSecondary {
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border 0.3s ease;
+}
+  
+.buttonPrimary {
+    color: #1a1a1a;
+    background-image: url("/header/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+}
+
+.buttonPrimary {
+    flex: 1 1 100%;
+}
+  
+.buttonSecondary {
+    flex: 1 1 0;
+}
+  
+.buttonSecondary {
+    color: #333;
+    background-color: #f0f0f0;
+}
+  
+.buttonPrimary:hover,
+.buttonSecondary:hover {
+    border-color: rgb(180, 180, 180);
+    transform: translateY(-2px);
+}
+  
+.reopenButton {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333;
+    background-color: #fff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+  
+@media (max-width: 480px) {
+    .overlay {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+      max-width: none;
+    }
+  
+    .reopenButton {
+      left: 12px;
+      bottom: 12px;
+    }
+}

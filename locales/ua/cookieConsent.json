@@ -1,0 +1,15 @@
+{
+    "title": "Налаштування cookies",
+    "description": "Ми використовуємо необхідні cookies для роботи сайту. Аналітичні та маркетингові cookies вмикаються лише після вашої згоди.",
+    "acceptAll": "Прийняти всі",
+    "rejectOptional": "Відхилити необов’язкові",
+    "settings": "Налаштувати cookies",
+    "saveSettings": "Зберегти налаштування",
+    "close": "Закрити",
+    "necessaryTitle": "Необхідні cookies",
+    "necessaryDescription": "Потрібні для роботи сайту та збереження ваших налаштувань.",
+    "analyticsTitle": "Аналітичні cookies",
+    "analyticsDescription": "Допомагають зрозуміти, як користувачі взаємодіють із сайтом.",
+    "marketingTitle": "Маркетингові cookies",
+    "marketingDescription": "Використовуються для вимірювання реклами та персоналізації."
+}

@@ -1,0 +1,15 @@
+{
+    "title": "Ustawienia plików cookie",
+    "description": "Używamy niezbędnych plików cookie do działania strony. Analityczne i marketingowe pliki cookie są włączane tylko za zgodą.",
+    "acceptAll": "Akceptuj wszystkie",
+    "rejectOptional": "Odrzuć opcjonalne",
+    "settings": "Ustawienia cookie",
+    "saveSettings": "Zapisz ustawienia",
+    "close": "Zamknij",
+    "necessaryTitle": "Niezbędne pliki cookie",
+    "necessaryDescription": "Są wymagane do działania strony i zapisywania ustawień.",
+    "analyticsTitle": "Analityczne pliki cookie",
+    "analyticsDescription": "Pomagają nam zrozumieć, jak użytkownicy korzystają ze strony.",
+    "marketingTitle": "Marketingowe pliki cookie",
+    "marketingDescription": "Służą do pomiaru reklam i personalizacji treści."
+}

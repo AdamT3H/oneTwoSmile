@@ -1,0 +1,15 @@
+{
+    "title": "Cookie settings",
+    "description": "We use necessary cookies to operate the website. Analytics and marketing cookies are enabled only with your consent.",
+    "acceptAll": "Accept all",
+    "rejectOptional": "Reject optional",
+    "settings": "Cookie settings",
+    "saveSettings": "Save settings",
+    "close": "Close",
+    "necessaryTitle": "Necessary cookies",
+    "necessaryDescription": "Required for the website and your preferences to work.",
+    "analyticsTitle": "Analytics cookies",
+    "analyticsDescription": "Help us understand how visitors use the website.",
+    "marketingTitle": "Marketing cookies",
+    "marketingDescription": "Used to measure advertising and personalize content."
+}
