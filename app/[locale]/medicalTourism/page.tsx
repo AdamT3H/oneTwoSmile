@@ -27,7 +27,7 @@ export default async function MedicalTourism({ params }: PageProps) {
         locale={locale}
         namespaces={["medicalTourismOptions"]}
       >
-        <Links />
+        <Links locale={locale}/>
       </TranslationsProvider>
     </div>
   );

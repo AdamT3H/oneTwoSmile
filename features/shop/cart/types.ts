@@ -7,19 +7,20 @@ export interface ProductPay {
 }
   
 export interface OrderData {
-    totalPrice: number;
-    items: ProductPay[];
-    lastName: string;
-    firstName: string;
-    middleName: string;
-    phone: string;
-    paymentType: string;
-    comment: string;
-    email: string;
-    deliveryType: string;
-    oblastName?: string | null;
-    selectedCity?: { label: string } | null;
-    selectedWarehouse?: { label: string } | null;
+  totalPrice: number;
+  items: ProductPay[];
+  lastName: string;
+  firstName: string;
+  middleName: string;
+  phone: string;
+  paymentType: string;
+  comment: string;
+  email: string;
+  deliveryType: string;
+  oblastName?: string | null;
+  selectedCity?: { label: string } | null;
+  selectedWarehouse?: { label: string } | null;
+  locale: string;
 }
 
 export interface CartItem {

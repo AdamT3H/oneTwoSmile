@@ -68,7 +68,7 @@ export default function ShopNav({
         <div className={styles.container}>
           <div className={styles.topRow}>
             <div className={styles.left}>
-              <Link href="/shop" className={styles.shopLinkButton}>
+              <Link href={`/${locale}/shop`} className={styles.shopLinkButton}>
                 <Image
                   src="/shop/homeButton.png"
                   alt="Go back to shoping main page"
@@ -133,7 +133,7 @@ export default function ShopNav({
                   onClick={() => {
                     if (searchQuery.trim()) {
                       router.push(
-                        `/shop/search?query=${encodeURIComponent(searchQuery)}`
+                        `/${locale}/shop/search?query=${encodeURIComponent(searchQuery)}`
                       );
                     }
                   }}

@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const canonical = `https://onetwosmile.org/${locale}/medicalTourism`;
+  const canonical = `https://www.onetwosmile.org/${locale}/medicalTourism`;
 
   return {
     title,

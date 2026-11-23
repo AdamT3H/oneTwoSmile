@@ -164,7 +164,7 @@ export default function SearchContent({
                           </button>
                         </div>
                         <Link
-                          href={`/shop/product/${product.id}`}
+                          href={`/${locale}/shop/product/${product.id}`}
                           className={styles.productLink}
                         >
                           <div className={styles.productImageWrapper}>

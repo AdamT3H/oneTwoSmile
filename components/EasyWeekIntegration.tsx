@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Script from "next/script";
 
 const BASE = "https://widget.easyweek.io/onetwosmile";
 const LOCATION_ID = "65270";
@@ -24,11 +25,15 @@ export default function EasyWeekIntegration({
   employees?: Employee[];
   services?: ServiceItem[];
 }) {
+  const [scriptReady, setScriptReady] = useState(false);
+
   useEffect(() => {
-    if (!window.EasyWeekWidget || headerReady) return;
+    if (!scriptReady || !window.EasyWeekWidget || headerReady) return;
+
     new window.EasyWeekWidget({url: BASE, trigger: ".OnlineBookingBtn" });
+
     headerReady = true;
-  }, []);
+  }, [scriptReady]);
 
   const employeeskey = employees.map((e) => e.id).join(",");
   useEffect(() => {
@@ -42,7 +47,7 @@ export default function EasyWeekIntegration({
         trigger: `.doctor-book-${e.id}`,
       });
     });
-  }, [employeeskey]);
+  }, [scriptReady, employeeskey]);
 
   const serviceskey = services.map((s) => s.id).join(",");
   useEffect(() => {
@@ -56,7 +61,13 @@ export default function EasyWeekIntegration({
         trigger: `.service-book-${s.id}`,
       });
     });
-  }, [serviceskey]);
+  }, [scriptReady, serviceskey]);
 
-  return null;
+  return (
+    <Script
+      src="https://widget.easyweek.io/widget.js"
+      strategy="afterInteractive"
+      onReady={() => setScriptReady(true)}
+    />
+  );
 }

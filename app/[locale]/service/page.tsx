@@ -4,7 +4,7 @@ import TranslationsProvider from "@/components/TranslationsProvider.js";
 import getServices from "@/features/service/services/getServices";
 import getCategories from "@/features/service/services/getCategories";
 
-export { metadata } from "./metadata";
+export { generateMetadata } from "./metadata";
 
 export default async function Service({
   params,

@@ -19,19 +19,20 @@ export default function Footer() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.meinText}>
-        <h1>{t("slogan")}</h1>
+      <div className={styles.sloganSection}>
+        <p className={styles.slogan}>{t("slogan")}</p>
       </div>
 
-      <div className={styles.workingDaysAndMap}>
-        <div className={styles.workingDays}>
-          <h1>{t("workingHoursTitle")}</h1>
+      <div className={styles.footerMainSection}>
+        <div className={styles.workingHours}>
+          <p className={styles.workingHoursTitle}>{t("workingHoursTitle")}</p>
           <h2>{t("monFri")}</h2>
           <h2>{t("sat")}</h2>
+          <h2>{t("sun")}</h2>
         </div>
 
-        <div className={styles.infoAndMyDiv}>
-          <div className={styles.info}>
+        <div className={styles.contactSection}>
+          <div className={styles.contactInfo}>
             <div className={styles.phoneRow}>
               <Image
                 src="/header/Phone.png"
@@ -47,9 +48,9 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className={styles.myDiv}>
+          <div className={styles.directionsLink}>
             <Image
-              className={`${styles.arrowPngImageStart} ${styles.animate}`}
+              className={`${styles.directionsArrowStart} ${styles.animate}`}
               src="/footer/arrow-png-image-start.png"
               width={55}
               height={30}
@@ -57,14 +58,14 @@ export default function Footer() {
             />
             <Link
               href="https://maps.app.goo.gl/bnpUocXTCRD4bthe8"
-              className={styles.mapText}
+              className={styles.directionsText}
               target="_blank"
               rel="noopener noreferrer"
             >
               {t("footer:route")}
             </Link>
             <Image
-              className={`${styles.arrowPngImageEnd} ${styles.animate}`}
+              className={`${styles.directionsArrowEnd} ${styles.animate}`}
               src="/footer/arrow-png-image-end.png"
               width={55}
               height={30}
@@ -74,28 +75,63 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className={styles.linksAndGmail}>
-        <h2>{clinicInfo.email}</h2>
-        <div className={styles.links}>
-          <Link href={clinicInfo.instagram} className={styles.instagram}>
+      <div className={styles.footerContactSection}>
+        <span className={styles.messengerTitle}>Звязок із нами</span>
+
+        <div className={styles.messengerLinks}>
+          <Link href={clinicInfo.viber} className={styles.viberLink}>
             <Image
-              src="/main/instagramLogo.png"
+              src="/footer/instagramLogo.png"
+              alt=" Logo"
+              width={20}
+              height={20}
+            />
+          </Link>
+
+          <Link href={clinicInfo.telegram} className={styles.telegramLink}>
+            <Image
+              src="/footer/telegramLogo.png"
+              alt=" Logo"
+              width={20}
+              height={20}
+            />
+          </Link>
+
+          <Link href={clinicInfo.whatsapp} className={styles.whatsappLink}>
+            <Image
+              src="/footer/whatsappLogo.png"
+              alt=" Logo"
+              width={20}
+              height={20}
+            />
+          </Link>
+
+        </div>
+
+        <h2>{clinicInfo.email}</h2>
+
+        <span className={styles.socialLinksTitle}>Наші соціальні мережі</span>
+
+        <div className={styles.socialLinks}>
+          <Link href={clinicInfo.instagram} className={styles.instagramLink}>
+            <Image
+              src="/footer/instagramLogo.png"
               alt="Instagram Logo"
               width={20}
               height={20}
             />
           </Link>
-          <Link href={clinicInfo.youtube} className={styles.youtube}>
+          <Link href={clinicInfo.youtube} className={styles.youtubeLink}>
             <Image
-              src="/main/youtube-logo.png"
+              src="/footer/youtube-logo.png"
               alt="Youtube Logo"
               width={20}
               height={20}
             />
           </Link>
-          <Link href={clinicInfo.facebook} className={styles.facebook}>
+          <Link href={clinicInfo.facebook} className={styles.facebookLink}>
             <Image
-              src="/main/facebook-logo-108.png"
+              src="/footer/facebook-logo-108.png"
               alt="Facebook Logo"
               width={20}
               height={20}
@@ -103,12 +139,12 @@ export default function Footer() {
           </Link>
         </div>
         <div className={styles.legalLinks}>
-          <Link href={`/${locale}/privacyPolicy`} className={styles.policyLink}>
+          <Link href={`/${locale}/privacyPolicy`} className={styles.legalLink}>
             {t("privacyPolicy")}
           </Link>
           <button
             type="button"
-            className={`${styles.policyLink} ${styles.cookieButton}`}
+            className={`${styles.legalLink} ${styles.cookieSettingsButton}`}
             onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
           >
             {t("cookieSettings")}

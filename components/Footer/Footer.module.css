@@ -1,10 +1,10 @@
-.workingDays h1{
+.workingHoursTitle{
     font-size: 32px;
     font-weight: 200;
     margin-bottom: 30px;
 }
 
-.workingDays h2{
+.workingHours h2{
     font-size: 16px;
     font-weight: 300;
     margin-bottom: 5px;
@@ -30,7 +30,7 @@
     margin-bottom: 60px;
 }
 
-.meinText h1{
+.slogan{
     text-transform: uppercase;
     text-align: center;
     font-size: 40px;
@@ -38,9 +38,11 @@
     margin-bottom: 30px;
 }
 
-.mein h2{
-    margin-bottom: 15px;
+.footerContactSection h2 {
+    font-size: 16px;
     font-weight: 300;
+    color: #888;
+    transition: color 0.2s ease;
 }
 
 .container{
@@ -53,7 +55,7 @@
     background-color: #f3f3f5;
 }
 
-.workingDaysAndMap{
+.footerMainSection{
     display: flex;
     width: 100%;
     justify-content: space-between;
@@ -61,7 +63,7 @@
     margin-bottom: 30px;
 }
 
-.linksAndGmail{
+.footerContactSection{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,9 +72,95 @@
     font-weight: 300;
 }
 
-.links{
+.socialLinks{
     display: flex;
     gap: 50px;
+}
+
+.messengerLinks{
+    display: flex;
+    gap: 50px;
+}
+
+.messengerTitle,
+.socialLinksTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    font-size: 14px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+}
+
+.viberLink,
+.telegramLink,
+.whatsappLink {
+    position: relative;
+    display: inline-block;
+    background-image: url("/header/bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.4s ease-in-out;
+}
+
+.viberLink    { background-position: left; }
+.telegramLink { background-position: right; }
+.whatsappLink { background-position: center;  }
+
+.viberLink::before,
+.telegramLink::before,
+.whatsappLink::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/header/bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 50%;
+    z-index: -1;
+    transform: rotate(0deg);
+    transition: transform 0.4s linear;
+    will-change: transform;
+}
+
+.viberLink::before    { background-position: left; }
+.telegramLink::before { background-position: right; }
+.whatsappLink::before { background-position: center; }
+
+.viberLink:hover::before    { transform: rotate(40deg); }
+.telegramLink:hover::before { transform: rotate(-40deg); }
+.whatsappLink:hover::before { transform: rotate(40deg); }
+
+.viberLink:hover,
+.telegramLink:hover,
+.whatsappLink:hover {
+    transform: scale(1.1);
+}
+
+.viberLink img,
+.telegramLink img,
+.whatsappLink img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.messengerLinks,
+.socialLinks {
+    margin-top: 6px;
+    margin-bottom: 6px;
 }
 
 .mein{
@@ -86,7 +174,7 @@
     transform: translateX(-50%); */
 }
 
-.instagram {
+.instagramLink {
     position: relative;
     display: inline-block;
     background-image: url("/header/bg.png");
@@ -98,7 +186,7 @@
     transition: transform 0.4s ease-in-out; /* Плавне масштабування */
 }
 
-.instagram::before {
+.instagramLink::before {
     content: '';
     position: absolute;
     top: 0;
@@ -116,21 +204,21 @@
     will-change: transform; /* Оптимізація */
 }
 
-.instagram:hover::before {
+.instagramLink:hover::before {
     transform: rotate(40deg); /* Обертання при наведенні */
 }
 
-.instagram:hover {
+.instagramLink:hover {
     transform: scale(1.1); /* Масштабування елемента */
 }
 
-.instagram img {
+.instagramLink img {
     margin: 10px;
     position: relative;
     z-index: 1; /* Щоб іконка була поверх бекграунда */
 }
 
-.youtube{
+.youtubeLink{
     position: relative;
     display: inline-block;
     background-image: url("/header/bg.png");
@@ -142,7 +230,7 @@
     transition: transform 0.4s ease-in-out; /* Плавне масштабування */
 }
 
-.youtube::before {
+.youtubeLink::before {
     content: '';
     position: absolute;
     top: 0;
@@ -160,21 +248,21 @@
     will-change: transform; 
 }
 
-.youtube:hover::before {
+.youtubeLink:hover::before {
     transform: rotate(-40deg);
 }
 
-.youtube:hover {
+.youtubeLink:hover {
     transform: scale(1.1);
 }
 
-.youtube img {
+.youtubeLink img {
     margin: 10px;
     position: relative;
     z-index: 1;
 }
 
-.facebook{
+.facebookLink{
     position: relative;
     display: inline-block;
     background-image: url("/header/bg.png");
@@ -186,7 +274,7 @@
     transition: transform 0.4s ease-in-out; 
 }
 
-.facebook::before {
+.facebookLink::before {
     content: '';
     position: absolute;
     top: 0;
@@ -204,23 +292,23 @@
     will-change: transform;
 }
 
-.facebook:hover::before {
+.facebookLink:hover::before {
     transform: rotate(40deg);
 }
 
-.facebook:hover {
+.facebookLink:hover {
     transform: scale(1.1); 
 }
 
-.facebook img {
+.facebookLink img {
     margin: 10px;
     position: relative;
     z-index: 1;
 }
 
-.instagram img,
-.youtube img,
-.facebook img {
+.instagramLink img,
+.youtubeLink img,
+.facebookLink img {
   display: block;
   width: 20px;
   height: 20px;
@@ -230,7 +318,7 @@
   z-index: 1;
 }
 
-.policyLink {
+.legalLink {
     margin-top: 10px;
     font-size: 13px;
     font-weight: 300;
@@ -239,7 +327,7 @@
     transition: color 0.2s ease;
 }
 
-.policyLink:hover {
+.legalLink:hover {
     color: #2e2e2e;
     text-decoration: underline;
 }
@@ -252,7 +340,7 @@
     margin-top: 10px;
 }
 
-.cookieButton {
+.cookieSettingsButton {
     background: none;
     border: none;
     padding: 0;
@@ -269,14 +357,14 @@
     justify-content: center;
 }
 
-.mapText{
+.directionsText{
     font-size: 14px;
     font-weight: 300;
 }
 
 
-.mapText:hover + .arrowPngImageEnd.animate,
-.mapText:hover ~ .arrowPngImageStart.animate {
+.directionsText:hover + .directionsArrowEnd.animate,
+.directionsText:hover ~ .directionsArrowStart.animate {
     animation: goArrow 0.6s;
 }
 
@@ -298,7 +386,7 @@
     }
 }
 
-.workingDays {
+.workingHours {
     text-align: left;
 
 }
@@ -307,7 +395,7 @@
   max-width: none;
 }
 
-.myDiv {
+.directionsLink {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -315,56 +403,64 @@
     text-align: right;
 }
 
-.arrowPngImageEnd{
+.directionsArrowEnd{
     height: 6px !important;
 }
 
-.arrowPngImageStart{
+.directionsArrowStart{
     height: 6px !important;
 }
 
-.info {
+.contactInfo {
     display: none !important;
 }
 
 @media (max-width: 1150px) {
-    .info {
+    .contactInfo {
         display: block !important;
     }
 }
 
-.info{
+.contactInfo{
     font-size: 16px;
     font-weight: 300;
     margin-bottom: 40px;
 }
 
-
-@media (max-width: 1382px) {
-
+.viberLink,
+.telegramLink,
+.whatsappLink,
+.instagramLink,
+.youtubeLink,
+.facebookLink {
+    isolation: isolate;
 }
 
 @media (max-width: 992px) {
-    .meinText h1{
+    .slogan{
         font-size: 30px;
         margin-bottom: 30px;
     }
 
-    .links{
+    .socialLinks{
         gap: 30px;
     }
 
-    .linksAndGmail{
+    .messengerLinks{
+        gap: 30px;
+    }
+
+    .footerContactSection{
         font-size: 14px;
     }
 
-    .workingDays h1{
+    .workingHoursTitle{
         font-size: 24px;
         font-weight: 200;
         margin-bottom: 20px;
     }
     
-    .workingDays h2{
+    .workingHours h2{
         font-size: 12px;
         font-weight: 300;
     }
@@ -375,21 +471,21 @@
 }
 
 @media (max-width: 650px) {
-    .workingDaysAndMap{
+    .footerMainSection{
         flex-direction: column;
         justify-content: center;
         align-items: center;
     }
 
-    .workingDays h1{
+    .workingHoursTitle{
         margin-bottom: 10px;
     }
 
-    .workingDays h2{
+    .workingHours h2{
         margin-bottom: 1px;
     }
 
-    .workingDays{
+    .workingHours{
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -397,11 +493,11 @@
         margin-bottom: 50px;
     }
 
-    .myDiv {
+    .directionsLink {
         margin-bottom: 50px;
     }
 
-    .info{
+    .contactInfo{
         display: flex !important;
         flex-direction: column;
         align-items: center;
@@ -410,23 +506,41 @@
 
 @media (max-width: 480px) {
 
-    .meinText h1{
+    .slogan{
         font-size: 26px;
         margin-bottom: 30px;
     }
 
-    .workingDays h1{
+    .workingHoursTitle{
         font-size: 20px;
         font-weight: 200;
         margin-bottom: 12px;
     }
     
-    .workingDays h2{
+    .workingHours h2{
         font-size: 12px;
         font-weight: 300;
     }
 
-    .mapText{
+    .directionsText{
         font-size: 12;
+    }
+
+    .messengerTitle,
+    .socialLinksTitle {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .messengerTitle::before,
+    .messengerTitle::after,
+    .socialLinksTitle::before,
+    .socialLinksTitle::after {
+        width: 16px;
+    }
+
+    .messengerLinks,
+    .socialLinks {
+        gap: 20px;
     }
 }

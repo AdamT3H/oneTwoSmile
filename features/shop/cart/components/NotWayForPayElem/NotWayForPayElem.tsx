@@ -15,7 +15,7 @@ export default function NotWayForPayElem(orderData: OrderData) {
     const result = await submit(orderData);
 
     if (result) {
-      router.push("/shop/successnc");
+      router.push(`/${orderData.locale}/shop/successnc`);
       localStorage.removeItem("cartedProducts");
     } else if (!errorMessage) {
       setErrorMessage(t('WayForPay:orderError'));

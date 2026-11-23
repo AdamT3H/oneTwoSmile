@@ -18,6 +18,7 @@ export default function AllServices({
   const [expandedServices, setExpandedServices] = useState<Record<number, boolean>>({});
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
+  const [highlightedService, setHighlightedService] = useState<number | null>(null);
 
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -70,34 +71,37 @@ export default function AllServices({
     return t("priceNotAvailable");
   };
 
-  // useEffect(() => {
-  //   getCategories()
-  //     .then((res) => setCategories(res.categories))
-  //     .catch((err) => console.error("Error fetching categories:", err))
-  //     .finally(() => setCategoriesLoading(false))
-  // }, []);
-
-  // useEffect(() => {
-  //   let cancelled = false;
-  //   setServicesLoading(true);
-
-  //   getServices(selected)
-  //     .then((res) => {
-  //       if (!cancelled) {
-  //         setServices(res.services);
-  //       }
-  //     })
-  //     .catch((err) => console.error("Error fetching data:", err))
-  //     .finally(() => {
-  //       if (!cancelled) {
-  //         setServicesLoading(false);
-  //       }
-  //     });
-
-  //   return () => {
-  //     cancelled = true;
-  //   };
-  // }, [selected]);
+  useEffect(() => {
+    const highlightFromHash = () => {
+      const id = window.location.hash.replace("#service-", "");
+      const serviceId = Number(id);
+  
+      if (!serviceId || !services.some((service) => service.id === serviceId)) {
+        return;
+      }
+  
+      setHighlightedService(serviceId);
+  
+      setTimeout(() => {
+        document.getElementById(`service-${serviceId}`)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 100);
+  
+      setTimeout(() => {
+        setHighlightedService(null);
+      }, 3000);
+    };
+  
+    highlightFromHash();
+  
+    window.addEventListener("hashchange", highlightFromHash);
+  
+    return () => {
+      window.removeEventListener("hashchange", highlightFromHash);
+    };
+  }, [services]);
 
   useEffect(() => {
     const el = listRef.current;
@@ -116,6 +120,8 @@ export default function AllServices({
   const toggleExpand = (id: number) => {
     setExpandedServices((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+
+  const selectedCategory: Category | undefined = categories.find(category => category.id === selected);
 
   return (
     <div className={styles.container}>
@@ -168,7 +174,13 @@ export default function AllServices({
       <div className={styles.servicesList}>
         {services.length > 0 ? (
           services.map((service) => (
-            <div key={service.id} className={styles.serviceCard}>
+            <div
+              key={service.id}
+              className={`${styles.serviceCard} ${
+                highlightedService === service.id ? styles.highlighted : ""
+              }`}
+              id={`service-${service.id}`}
+            >
               <div className={styles.detailsWrapper}>
                 <div className={styles.details}>
                   <h3 className={styles.serviceName}>
@@ -234,6 +246,29 @@ export default function AllServices({
           ))
         ) : (
           <p>{t("noServicesInCategory")}</p>
+        )}
+        {selectedCategory && (
+          <section className={styles.seoBlock}>
+            <h2 className={styles.seoTitle}>
+              {getTranslatedText(
+                selectedCategory.name,
+                selectedCategory.name_ENG,
+                selectedCategory.name_PL
+              )}
+            </h2>
+
+            <div
+              className={styles.seoContent}
+              dangerouslySetInnerHTML={{
+                __html:
+                  getTranslatedText(
+                    selectedCategory.description,
+                    selectedCategory.description_ENG,
+                    selectedCategory.description_PL
+                  ) || selectedCategory.description,
+              }}
+            />
+          </section>
         )}
       </div>
     </div>

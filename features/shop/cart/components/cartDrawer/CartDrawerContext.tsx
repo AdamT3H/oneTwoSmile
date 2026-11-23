@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import styles from "./CartDrawer.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import { supabase } from "@/lib/supabase.js";
 import { useTranslation } from "react-i18next";
 import { useCartedProducts } from "@/features/shop/hooks/useCartedProducts";
 import { getCartedItems } from "@/features/shop/cart/services/getCartedItems";
@@ -71,7 +70,7 @@ export default function CartDrawerContext({
             <ul className={styles.productList}>
               {displayItems.map((product) => (
                 <div key={product.id} className={styles.productItem}>
-                  <Link href={`shop/product/${product.id}`}>
+                  <Link href={`/${locale}/shop/product/${product.id}`}>
                     <Image
                       src={product.main_image_url}
                       alt={product.title || "—"}
@@ -83,7 +82,7 @@ export default function CartDrawerContext({
                   <div className={styles.productInfo}>
                     <p className={styles.productTitle}>
                       <button onClick={onClose}>
-                        <Link href={`/shop/product/${product.id}`}>
+                        <Link href={`/${locale}/shop/product/${product.id}`}>
                           {product.title || "—"}
                         </Link>
                       </button>
@@ -121,7 +120,7 @@ export default function CartDrawerContext({
         <div className={styles.linkWrapper}>
           {displayItems.length > 0 ? (
             <button onClick={onClose}>
-              <Link href="/shop/cart" className={styles.link}>
+              <Link href={`/${locale}/shop/cart`} className={styles.link}>
                 {t("order")}
               </Link>
             </button>

@@ -35,7 +35,7 @@ export default function Header() {
                 objectFit="cover"
                 className={styles.imageMargin}
               />
-              <h1 className={styles.logoText}>{t("underLogoText")}</h1>
+              <h2 className={styles.logoText}>{t("underLogoText")}</h2>
             </Link>
             <LanguageChanger />
           </div>
@@ -49,18 +49,18 @@ export default function Header() {
             >
               {t("main")}
             </Link>
-            <h1 className={styles.burgerOptionsMainDecor}>|</h1>
+            <span className={styles.burgerOptionsMainDecor}>|</span>
             <Link
-              href={localizedPath("/ourTeam")}
+              href={localizedPath("/doctors")}
               className={`${styles.burgerOptionsTeam} ${
-                pathname.includes("/ourTeam")
+                pathname.includes("/doctors")
                   ? styles.burgerOptionsTeamActive
                   : ""
               }`}
             >
               {t("ourTeam")}
             </Link>
-            <h1 className={styles.burgerOptionsTeam}>|</h1>
+            <span className={styles.burgerOptionsTeamDecor}>|</span>
             {/* <Link
               href={localizedPath("/shop")}
               className={`${styles.burgerOptionsShop} ${
@@ -172,7 +172,7 @@ export default function Header() {
             {t("shop")}
           </Link> */}
           <Link
-            href={localizedPath("/ourTeam")}
+            href={localizedPath("/doctors")}
             onClick={() => setMoreOptionsVisible((prev) => !prev)}
             className={styles.optionTeam}
           >

@@ -6,13 +6,49 @@ import { TeamMember } from "../../types";
 import Link from "next/link";
 import Image from "next/image";
 import EasyWeekIntegration from "@/components/EasyWeekIntegration";
+import { useEffect, useState } from "react";
 
 export default function AboutTeamGrid({
   team,
+  locale,
 }: {
   team: TeamMember[];
+  locale: string;
 }) {
   const { t } = useTranslation();
+  const [highlightedDoctor, setHighlightedDoctor] = useState<number | null>(null);
+
+  useEffect(() => {
+    const highlightFromHash = () => {
+      const id = window.location.hash.replace("#doctor-", "");
+      const doctorId = Number(id);
+  
+      if (!doctorId || !team.some((doctor) => doctor.id === doctorId)) {
+        return;
+      }
+  
+      setHighlightedDoctor(doctorId);
+  
+      setTimeout(() => {
+        document.getElementById(`doctor-${doctorId}`)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 100);
+  
+      setTimeout(() => {
+        setHighlightedDoctor(null);
+      }, 3000);
+    };
+  
+    highlightFromHash();
+  
+    window.addEventListener("hashchange", highlightFromHash);
+  
+    return () => {
+      window.removeEventListener("hashchange", highlightFromHash);
+    };
+  }, [team]);
 
   return (
     <div className={styles.container}>
@@ -20,7 +56,9 @@ export default function AboutTeamGrid({
       {team.length > 0 ? (
         <div className={styles.grid}>
           {team.map((member) => (
-            <div key={member.id} className={styles.cardWrapper}>
+            <div key={member.id} id={`doctor-${member.id}`} className={`${styles.cardWrapper} ${
+                highlightedDoctor === member.id ? styles.highlighted : ""
+              }`}>
               <div className={styles.photoWrapper}>
                 <Image
                   src={member.image_url}
@@ -59,7 +97,7 @@ export default function AboutTeamGrid({
                     <ul className={styles.directionsList}>
                       {member.treatmentDirections.map((dir) => (
                         <li key={dir.id}>
-                          <Link href={`/service?category=${dir.categoryId}`} className={styles.directionTag}>
+                          <Link href={`${locale}/service?category=${dir.categoryId}`} className={styles.directionTag}>
                             {dir.categoryName}
                           </Link>
                         </li>

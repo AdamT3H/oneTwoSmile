@@ -18,6 +18,7 @@ interface CategorySectionProps {
   title: string;
   categoryLink: string;
   products: Product[];
+  locale: string,
   t: TFunction<"categorySection">;
 }
 
@@ -25,6 +26,7 @@ export default function CategorySection({
   title,
   categoryLink,
   products,
+  locale,
   t,
 }: CategorySectionProps) {
   const { likedProducts, activeHeartId, toggleLike } = useLikedProducts();
@@ -36,7 +38,7 @@ export default function CategorySection({
         <div className={styles.header}>
           <h3 className={styles.title}>{title}</h3>
           <Link href={categoryLink} className={styles.moreButton}>
-            {t("more")} 
+            {t("more")}
           </Link>
         </div>
 
@@ -84,7 +86,7 @@ export default function CategorySection({
                 </div>
 
                 <Link
-                  href={`/shop/product/${product.id}`}
+                  href={`/${locale}/shop/product/${product.id}`}
                   className={styles.productLink}
                 >
                   <div className={styles.productImageWrapper}>

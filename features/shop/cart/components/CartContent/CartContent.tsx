@@ -94,7 +94,7 @@ export default function CartContent({ locale }: { locale: string }) {
             <div className={styles.actyalCart}>
               {displayItems.map((cartedProduct) => (
                 <div key={cartedProduct.id} className={styles.productItem}>
-                  <Link href={`/shop/product/${cartedProduct.id}`}>
+                  <Link href={`/${locale}/shop/product/${cartedProduct.id}`}>
                     <Image
                       src={cartedProduct.main_image_url}
                       alt={cartedProduct.title}
@@ -105,7 +105,7 @@ export default function CartContent({ locale }: { locale: string }) {
                   </Link>
                   <div className={styles.productInfo}>
                     <p className={styles.productTitle}>
-                      <Link href={`/shop/product/${cartedProduct.id}`}>
+                      <Link href={`/${locale}/shop/product/${cartedProduct.id}`}>
                         {cartedProduct.title}
                       </Link>
                     </p>
@@ -373,6 +373,7 @@ export default function CartContent({ locale }: { locale: string }) {
               oblastName={oblastName}
               selectedCity={selectedCity}
               selectedWarehouse={selectedWarehouse}
+              locale={locale}
             />
           )}
 
@@ -399,6 +400,7 @@ export default function CartContent({ locale }: { locale: string }) {
                 oblastName={oblastName}
                 selectedCity={selectedCity}
                 selectedWarehouse={selectedWarehouse}
+                locale={locale}
               />
             </div>
           )}

@@ -8,7 +8,11 @@ import { useTranslation } from "react-i18next";
 import { getMedicalTourismList } from "../../services/getMedicalTourismList";
 import { MedicalTourismListItem } from "../../types";
 
-export default function Links() {
+export default function Links({
+  locale,
+}: {
+  locale: string;
+}) {
   const [medicalTourism, setMedicalTourism] = useState<MedicalTourismListItem[]>([]);
 
   const { t } = useTranslation("");
@@ -43,7 +47,7 @@ export default function Links() {
               </div>
 
               <div className={styles.rightBlock}>
-                <Link href={`/medicalTourism/${item.name}`} className={styles.button}>
+                <Link href={`/${locale}/medicalTourism/${item.name}`} className={styles.button}>
                   {t("view")}
                 </Link>
               </div>

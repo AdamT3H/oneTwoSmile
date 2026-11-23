@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 import initTranslations from "../../i18n";
 
-export { metadata } from "./metadata";
+export { generateMetadata } from "./metadata";
 
 export default async function privacyPolicy({
   params,

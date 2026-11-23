@@ -72,7 +72,7 @@ export default function LikeDrawerContext({
               {displayItems.map((product) => (
                 <li key={product.id} className={styles.productItem}>
                   <div className={styles.productImageWrapper}>
-                    <Link href={`/shop/product/${product.id}`}>
+                    <Link href={`/${locale}/shop/product/${product.id}`}>
                       <Image
                         src={product.main_image_url}
                         alt={product.title || "—"}
@@ -83,7 +83,7 @@ export default function LikeDrawerContext({
                     </Link>
                   </div>
                   <div className={styles.productInfo}>
-                  <Link href={`/shop/product/${product.id}`} className={styles.productTitle} onClick={onClose}>
+                  <Link href={`/${locale}/shop/product/${product.id}`} className={styles.productTitle} onClick={onClose}>
                     {product.title || "—"}
                   </Link>
 

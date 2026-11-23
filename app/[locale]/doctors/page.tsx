@@ -1,11 +1,11 @@
 import initTranslations from "../../i18n";
 import TranslationsProvider from "@/components/TranslationsProvider.js";
-import AboutTeam from "@/features/ourTeam/components/AboutTeam/AboutTeam";
-import AboutTeamForm from "@/features/ourTeam/components/AboutTeamForm/AboutTeamForm";
-import AboutTeamGrid from "@/features/ourTeam/components/AboutTeamGrid/AboutTeamGrid";
-import { getTeam } from "@/features/ourTeam/services/getTeam";
+import AboutTeam from "@/features/doctors/components/AboutTeam/AboutTeam";
+import AboutTeamForm from "@/features/doctors/components/AboutTeamForm/AboutTeamForm";
+import AboutTeamGrid from "@/features/doctors/components/AboutTeamGrid/AboutTeamGrid";
+import { getTeam } from "@/features/doctors/services/getTeam";
 
-export { metadata } from "./metadata";
+export { generateMetadata } from "./metadata";
 
 export default async function OurTeam({
   params,
@@ -25,7 +25,7 @@ export default async function OurTeam({
         locale={locale}
         namespaces={["aboutTeamGrid", "aboutTeamForm"]}
       >
-        <AboutTeamGrid team={team} />
+        <AboutTeamGrid team={team} locale={locale} />
         <AboutTeamForm/>
       </TranslationsProvider>
     </div>

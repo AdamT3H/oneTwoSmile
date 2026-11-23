@@ -36,7 +36,7 @@
     /* padding: 10px 0px 10px 10px; */
 }
 
-.burger h1{
+.burger span{
     color:rgb(197, 197, 197);
     display: flex;
     align-items: center;
@@ -263,7 +263,8 @@
 @media (max-width: 1000px) {
     /* ховаємо всі пункти меню і роздільники */
     .burger > a:not(.phoneIcon),
-    .burger > h1 {
+    .burger > h1,
+    .burger span {
         display: none;
     }
 

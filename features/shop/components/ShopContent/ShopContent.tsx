@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import CategorySection from "@/features/shop/components/CategorySection/CategorySection";
-import { supabase } from "@/lib/supabase";
 import styles from "./ShopContent.module.css";
 import { useTranslation } from "react-i18next";
 import { getShopContent } from "./services/getShopContent";
@@ -95,6 +94,7 @@ export default function ShopContent({
               }
               categoryLink={`/shop/category/${category.name}`}
               products={productsByCategory[category.id] || []}
+              locale={locale}
               t={t}
             />
           ))}

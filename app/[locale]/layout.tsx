@@ -2,7 +2,6 @@ import EasyWeekIntegration from "@/components/EasyWeekIntegration";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import Script from "next/script";
 import TranslationsProvider from "@/components/TranslationsProvider";
 import { Montserrat } from "next/font/google";
 import initTranslations from "../i18n";
@@ -32,11 +31,6 @@ export default async function LocaleLayout({
     <html lang={locale} className={montserrat.variable}>
 
       <body>
-        <Script
-          src="https://widget.easyweek.io/widget.js"
-          strategy="beforeInteractive"
-        />
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -2,7 +2,7 @@ const clinicInfo = {
   name: "One Two Smile",
   email: "one.two.smile.dentistry@gmail.com",
   phone: "+38 097 477 47 49",
-  location: "Україна, м.Львів, вул.Замарстинівська,127 (ЖК Барселона)",
+  location: "Україна, м.Львів, вул. Замарстинівська, 127 (ЖК Барселона)",
   map: "https://share.google/CKrnUPOBRwSI8Pval",
   workTime: {
     weekdays: "ПН-ПТ 9:00-21:00",
@@ -10,7 +10,10 @@ const clinicInfo = {
   },
   instagram: "https://www.instagram.com/onetwosmile_dentistry",
   youtube: "https://m.youtube.com/@ONETWOSMILE_dentistry",
-  facebook: "https://www.facebook.com/share/1A7pn4uZvx/?mibextid=wwXIfr"
+  facebook: "https://www.facebook.com/share/1A7pn4uZvx/?mibextid=wwXIfr",
+  viber: "",
+  telegram: "",
+  whatsapp: ""
 };
   
 export default clinicInfo;

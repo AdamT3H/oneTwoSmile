@@ -22,4 +22,7 @@ export type Category = {
     name: string;
     name_ENG: string;
     name_PL: string;
+    description: string;
+    description_PL: string;
+    description_ENG: string;
 };
