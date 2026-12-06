@@ -31,6 +31,72 @@ export default function Footer() {
           <h2>{t("sun")}</h2>
         </div>
 
+        <div className={styles.footerContactSection}>
+          <span className={styles.messengerTitle}>Звязок із нами</span>
+
+          <div className={styles.messengerLinks}>
+            <a
+              href={clinicInfo.telegram}
+              className={styles.telegramLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+            >
+              <Image src="/footer/telegramLogo.png" alt="Telegram" width={20} height={20} />
+            </a>
+
+            <a 
+              href={clinicInfo.viber} 
+              className={styles.viberLink} 
+              aria-label="Viber"
+            >
+              <Image src="/footer/viberLogo.png" alt="Viber" width={20} height={20} />
+            </a>
+
+            <a
+              href={clinicInfo.whatsapp}
+              className={styles.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <Image src="/footer/whatsappLogo.png" alt="WhatsApp" width={20} height={20} />
+            </a>
+
+          </div>
+
+          <h2>{clinicInfo.email}</h2>
+
+          <span className={styles.socialLinksTitle}>Наші соціальні мережі</span>
+
+          <div className={styles.socialLinks}>
+            <Link href={clinicInfo.instagram} className={styles.instagramLink}>
+              <Image
+                src="/footer/instagramLogo.png"
+                alt="Instagram Logo"
+                width={20}
+                height={20}
+              />
+            </Link>
+            <Link href={clinicInfo.youtube} className={styles.youtubeLink}>
+              <Image
+                src="/footer/youtube-logo.png"
+                alt="Youtube Logo"
+                width={20}
+                height={20}
+              />
+            </Link>
+            <Link href={clinicInfo.facebook} className={styles.facebookLink}>
+              <Image
+                src="/footer/facebook-logo-108.png"
+                alt="Facebook Logo"
+                width={20}
+                height={20}
+              />
+            </Link>
+          </div>
+        </div>
+
         <div className={styles.contactSection}>
           <div className={styles.contactInfo}>
             <div className={styles.phoneRow}>
@@ -74,70 +140,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      <div className={styles.footerContactSection}>
-        <span className={styles.messengerTitle}>Звязок із нами</span>
-
-        <div className={styles.messengerLinks}>
-          <Link href={clinicInfo.viber} className={styles.viberLink}>
-            <Image
-              src="/footer/instagramLogo.png"
-              alt=" Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-
-          <Link href={clinicInfo.telegram} className={styles.telegramLink}>
-            <Image
-              src="/footer/telegramLogo.png"
-              alt=" Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-
-          <Link href={clinicInfo.whatsapp} className={styles.whatsappLink}>
-            <Image
-              src="/footer/whatsappLogo.png"
-              alt=" Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-
-        </div>
-
-        <h2>{clinicInfo.email}</h2>
-
-        <span className={styles.socialLinksTitle}>Наші соціальні мережі</span>
-
-        <div className={styles.socialLinks}>
-          <Link href={clinicInfo.instagram} className={styles.instagramLink}>
-            <Image
-              src="/footer/instagramLogo.png"
-              alt="Instagram Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-          <Link href={clinicInfo.youtube} className={styles.youtubeLink}>
-            <Image
-              src="/footer/youtube-logo.png"
-              alt="Youtube Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-          <Link href={clinicInfo.facebook} className={styles.facebookLink}>
-            <Image
-              src="/footer/facebook-logo-108.png"
-              alt="Facebook Logo"
-              width={20}
-              height={20}
-            />
-          </Link>
-        </div>
+      
+      <div className={styles.footerBottom}>
         <div className={styles.legalLinks}>
           <Link href={`/${locale}/privacyPolicy`} className={styles.legalLink}>
             {t("privacyPolicy")}
@@ -145,11 +149,14 @@ export default function Footer() {
           <button
             type="button"
             className={`${styles.legalLink} ${styles.cookieSettingsButton}`}
-            onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+            onClick={() =>
+              window.dispatchEvent(new Event("open-cookie-settings"))
+            }
           >
             {t("cookieSettings")}
           </button>
         </div>
+        <p className={styles.license}>{t("license")}</p>
       </div>
     </div>
   );

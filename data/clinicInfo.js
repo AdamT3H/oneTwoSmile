@@ -11,9 +11,9 @@ const clinicInfo = {
   instagram: "https://www.instagram.com/onetwosmile_dentistry",
   youtube: "https://m.youtube.com/@ONETWOSMILE_dentistry",
   facebook: "https://www.facebook.com/share/1A7pn4uZvx/?mibextid=wwXIfr",
-  viber: "",
-  telegram: "",
-  whatsapp: ""
+  telegram: "https://t.me/onetwosmile",
+  whatsapp: "https://wa.me/380974774749",
+  viber: "viber://chat?number=%2B380974774749"
 };
   
 export default clinicInfo;

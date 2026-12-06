@@ -11,47 +11,53 @@
     min-height: 500px;
 }
 
-.backgroundVideo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(
+    100deg,
+    rgba(58, 32, 96, 0.5) 0%,
+    rgba(58, 32, 96, 0.22) 45%,
+    rgba(24, 52, 84, 0.3) 100%
+  );
 }
 
 .containerCenter {
     display: flex;
-    justify-content: center;
-    flex-grow: 1;
     flex-direction: column;
-    font-weight: 400;
-    font-size: 45px;
     align-items: start !important;
-    padding: 6%;
+    justify-content: center;
     gap: 50px;
+    padding: 6%;
+    flex-grow: 1;
     width: fit-content;
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 1.25;
     color: rgb(243, 243, 243);
-    text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.logoPic {
+    width: clamp(110px, 11vw, 160px);
+    height: auto;
+    opacity: 1;
+    filter: brightness(1.15) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.25));
 }
 
 .containerEnd {
     color: rgb(243, 243, 243);
     font-size: 70px;
     font-weight: 300;
-    text-shadow: 0px 0px 15px rgba(0, 0, 0, 0.7);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     text-align: center;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
 }
-
+  
 .containerEndENG{
     font-size: 50px;
 }
@@ -69,47 +75,64 @@
     margin-right: 60px;
 }
 
-#OnlineBookingBtnId {
-    color: var(--onlineBeckGround);
-    font-weight: 500;
-    background-color:rgb(250, 227, 253);
-    background-size: cover;
-    background-position: center;
-    border: none;
-    padding: 10px 40px;
-    font-size: 14px;
-    border-radius: 3px;
-    cursor: pointer;
-    transition: background-position 1s ease, transform 0.3s ease-in-out;
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
-}
-
-#OnlineBookingBtnId:hover {
-    will-change: transform;
-    background-position: 100% 100%;
-    transform: scale(1.1);
-}
-
+#OnlineBookingBtnId,
 #OnlineBookingBtnId2 {
     color: var(--onlineBeckGround);
     font-weight: 500;
-    background-color:rgb(250, 227, 253);
-    background-size: cover;
-    background-position: center;
+    background-color: rgb(250, 227, 253);
     border: none;
     padding: 10px 40px;
-    font-size: 12px;
     border-radius: 3px;
     cursor: pointer;
-    transition: background-position 1s ease, transform 0.3s ease-in-out;
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
-    margin-bottom:70px ;
+    box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),   /* блік зверху */
+    inset 0 -2px 0 rgba(160, 100, 175, 0.35),  /* нижня грань */
+    0 4px 0 rgb(200, 160, 212),                /* "товщина" кнопки */
+    0 12px 24px rgba(40, 20, 70, 0.35); 
+    transition: transform 0.3s ease-in-out;
+    animation: bookingWave 2.4s ease-out infinite;
 }
 
+#OnlineBookingBtnId {
+    font-size: 14px;
+}
+
+#OnlineBookingBtnId2 {
+    font-size: 12px;
+    margin-bottom: 70px;
+}
+
+#OnlineBookingBtnId:hover,
 #OnlineBookingBtnId2:hover {
     will-change: transform;
-    background-position: 100% 100%;
     transform: scale(1.1);
+    animation-play-state: paused;
+}
+
+/* хвилі */
+@keyframes bookingWave {
+    0% {
+        box-shadow:
+            0 0 20px rgba(0, 0, 0, 0.3),
+            0 0 0 0 rgba(250, 227, 253, 0.7);
+    }
+    70% {
+        box-shadow:
+            0 0 20px rgba(0, 0, 0, 0.3),
+            0 0 0 18px rgba(250, 227, 253, 0);
+    }
+    100% {
+        box-shadow:
+            0 0 20px rgba(0, 0, 0, 0.3),
+            0 0 0 0 rgba(250, 227, 253, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OnlineBookingBtnId,
+    #OnlineBookingBtnId2 {
+        animation: none;
+    }
 }
 
 @media (max-width: 1120px) {

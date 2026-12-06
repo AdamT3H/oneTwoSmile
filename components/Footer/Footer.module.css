@@ -1,51 +1,6 @@
-.workingHoursTitle{
-    font-size: 32px;
-    font-weight: 200;
-    margin-bottom: 30px;
-}
 
-.workingHours h2{
-    font-size: 16px;
-    font-weight: 300;
-    margin-bottom: 5px;
-}
-
-.phoneRow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 5px;
-}
-  
-.address {
-    font-size: 9px;
-    text-align: center;
-}
-
-.mein h1{
-    text-transform: uppercase;
-    text-align: center;
-    font-size: 40px;
-    font-weight: 200;
-    margin-bottom: 60px;
-}
-
-.slogan{
-    text-transform: uppercase;
-    text-align: center;
-    font-size: 40px;
-    font-weight: 200;
-    margin-bottom: 30px;
-}
-
-.footerContactSection h2 {
-    font-size: 16px;
-    font-weight: 300;
-    color: #888;
-    transition: color 0.2s ease;
-}
-
-.container{
+/* ===== Контейнер ===== */
+.container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -55,15 +10,48 @@
     background-color: #f3f3f5;
 }
 
-.footerMainSection{
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    align-items: center;
+.container img {
+    max-width: none;
+}
+
+.slogan {
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 200;
     margin-bottom: 30px;
 }
 
-.footerContactSection{
+/* ===== Головний рядок: 3 колонки ===== */
+.footerMainSection {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* ліва колонка */
+.workingHours {
+    justify-self: start;
+    text-align: left;
+}
+
+.workingHoursTitle {
+    font-size: 32px;
+    font-weight: 200;
+    margin-bottom: 30px;
+}
+
+.workingHours h2 {
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+
+/* центральна колонка */
+.footerContactSection {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,14 +60,11 @@
     font-weight: 300;
 }
 
-.socialLinks{
-    display: flex;
-    gap: 50px;
-}
-
-.messengerLinks{
-    display: flex;
-    gap: 50px;
+.footerContactSection h2 {
+    font-size: 16px;
+    font-weight: 300;
+    color: #888;
+    transition: color 0.2s ease;
 }
 
 .messengerTitle,
@@ -95,6 +80,88 @@
     color: #888;
 }
 
+/* перший заголовок у колонці без зайвого відступу */
+.footerContactSection .messengerTitle:first-child {
+    margin-top: 0;
+}
+
+.messengerLinks,
+.socialLinks {
+    display: flex;
+    gap: 50px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+/* права колонка */
+.contactSection {
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.contactInfo {
+    display: none !important;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.phoneRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.address {
+    font-size: 9px;
+    text-align: center;
+}
+
+.directionsLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: right;
+}
+
+.directionsText {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.directionsArrowEnd,
+.directionsArrowStart {
+    height: 6px !important;
+}
+
+.directionsText:hover + .directionsArrowEnd.animate,
+.directionsText:hover ~ .directionsArrowStart.animate {
+    animation: goArrow 0.6s;
+}
+
+@keyframes goArrow {
+    0% {
+        transform: translateX(0%);
+    }
+    40% {
+        transform: translateX(8%);
+    }
+    60% {
+        transform: translateX(4%);
+    }
+    80% {
+        transform: translateX(6%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+/* ===== Іконки месенджерів і соцмереж ===== */
 .viberLink,
 .telegramLink,
 .whatsappLink {
@@ -110,7 +177,7 @@
 
 .viberLink    { background-position: left; }
 .telegramLink { background-position: right; }
-.whatsappLink { background-position: center;  }
+.whatsappLink { background-position: center; }
 
 .viberLink::before,
 .telegramLink::before,
@@ -145,35 +212,6 @@
     transform: scale(1.1);
 }
 
-.viberLink img,
-.telegramLink img,
-.whatsappLink img {
-    display: block;
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    margin: 10px;
-    position: relative;
-    z-index: 1;
-}
-
-.messengerLinks,
-.socialLinks {
-    margin-top: 6px;
-    margin-bottom: 6px;
-}
-
-.mein{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    justify-content: center;
-    text-align: center;
-    /* left: 50%;
-    transform: translateX(-50%); */
-}
-
 .instagramLink {
     position: relative;
     display: inline-block;
@@ -183,11 +221,11 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out; /* Плавне масштабування */
+    transition: transform 0.4s ease-in-out;
 }
 
 .instagramLink::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -198,27 +236,21 @@
     background-repeat: no-repeat;
     background-size: cover;
     border-radius: 50%;
-    z-index: -1; /* Розмістити позаду */
-    transform: rotate(0deg); /* Початкове значення */
-    transition: transform 0.4s linear; /* Плавний перехід */
-    will-change: transform; /* Оптимізація */
+    z-index: -1;
+    transform: rotate(0deg);
+    transition: transform 0.4s linear;
+    will-change: transform;
 }
 
 .instagramLink:hover::before {
-    transform: rotate(40deg); /* Обертання при наведенні */
+    transform: rotate(40deg);
 }
 
 .instagramLink:hover {
-    transform: scale(1.1); /* Масштабування елемента */
+    transform: scale(1.1);
 }
 
-.instagramLink img {
-    margin: 10px;
-    position: relative;
-    z-index: 1; /* Щоб іконка була поверх бекграунда */
-}
-
-.youtubeLink{
+.youtubeLink {
     position: relative;
     display: inline-block;
     background-image: url("/header/bg.png");
@@ -227,11 +259,11 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out; /* Плавне масштабування */
+    transition: transform 0.4s ease-in-out;
 }
 
 .youtubeLink::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -245,7 +277,7 @@
     z-index: -1;
     transform: rotate(0deg);
     transition: transform 0.4s linear;
-    will-change: transform; 
+    will-change: transform;
 }
 
 .youtubeLink:hover::before {
@@ -256,13 +288,7 @@
     transform: scale(1.1);
 }
 
-.youtubeLink img {
-    margin: 10px;
-    position: relative;
-    z-index: 1;
-}
-
-.facebookLink{
+.facebookLink {
     position: relative;
     display: inline-block;
     background-image: url("/header/bg.png");
@@ -271,11 +297,11 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out; 
+    transition: transform 0.4s ease-in-out;
 }
 
 .facebookLink::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -297,25 +323,50 @@
 }
 
 .facebookLink:hover {
-    transform: scale(1.1); 
+    transform: scale(1.1);
 }
 
+/* іконки всередині кружечків */
+.viberLink img,
+.telegramLink img,
+.whatsappLink img,
+.instagramLink img,
+.youtubeLink img,
 .facebookLink img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
     margin: 10px;
     position: relative;
     z-index: 1;
 }
 
-.instagramLink img,
-.youtubeLink img,
-.facebookLink img {
-  display: block;
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  margin: 10px;
-  position: relative;
-  z-index: 1;
+.viberLink,
+.telegramLink,
+.whatsappLink,
+.instagramLink,
+.youtubeLink,
+.facebookLink {
+    isolation: isolate;
+}
+
+/* ===== Нижній рядок ===== */
+.footerBottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.legalLinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 24px;
+    margin-top: 0;
 }
 
 .legalLink {
@@ -332,14 +383,6 @@
     text-decoration: underline;
 }
 
-.legalLinks {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 24px;
-    margin-top: 10px;
-}
-
 .cookieSettingsButton {
     background: none;
     border: none;
@@ -348,195 +391,120 @@
     cursor: pointer;
 }
 
-.map{
-    gap: 30px;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.directionsText{
-    font-size: 14px;
+.license {
+    margin-top: 16px;
+    font-size: 12px;
     font-weight: 300;
+    color: #888;
+    text-align: center;
+    line-height: 1.4;
 }
 
-
-.directionsText:hover + .directionsArrowEnd.animate,
-.directionsText:hover ~ .directionsArrowStart.animate {
-    animation: goArrow 0.6s;
-}
-
-@keyframes goArrow { 
-    0% {
-        transform:translateX(0%);
-    }
-    40% {
-        transform:translateX(8%);
-    }
-    60% {
-        transform:translateX(4%);
-    }
-    80% {
-        transform:translateX(6%);
-    }
-    100% {
-        transform:translateX(0%);
-    }
-}
-
-.workingHours {
-    text-align: left;
-
-}
-
-.container img{
-  max-width: none;
-}
-
-.directionsLink {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    text-align: right;
-}
-
-.directionsArrowEnd{
-    height: 6px !important;
-}
-
-.directionsArrowStart{
-    height: 6px !important;
-}
-
-.contactInfo {
-    display: none !important;
-}
-
+/* ===== Адаптив ===== */
 @media (max-width: 1150px) {
     .contactInfo {
         display: block !important;
     }
 }
 
-.contactInfo{
-    font-size: 16px;
-    font-weight: 300;
-    margin-bottom: 40px;
-}
-
-.viberLink,
-.telegramLink,
-.whatsappLink,
-.instagramLink,
-.youtubeLink,
-.facebookLink {
-    isolation: isolate;
-}
-
 @media (max-width: 992px) {
-    .slogan{
+    .slogan {
         font-size: 30px;
         margin-bottom: 30px;
     }
 
-    .socialLinks{
+    .socialLinks,
+    .messengerLinks {
         gap: 30px;
     }
 
-    .messengerLinks{
-        gap: 30px;
-    }
-
-    .footerContactSection{
+    .footerContactSection {
         font-size: 14px;
     }
 
-    .workingHoursTitle{
+    .workingHoursTitle {
         font-size: 24px;
         font-weight: 200;
         margin-bottom: 20px;
     }
-    
-    .workingHours h2{
+
+    .workingHours h2 {
         font-size: 12px;
         font-weight: 300;
     }
 }
 
-@media (max-width: 768px) {
-
-}
-
-@media (max-width: 650px) {
-    .footerMainSection{
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+/* три колонки -> одна */
+@media (max-width: 900px) {
+    .footerMainSection {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 40px;
     }
 
-    .workingHoursTitle{
-        margin-bottom: 10px;
-    }
-
-    .workingHours h2{
-        margin-bottom: 1px;
-    }
-
-    .workingHours{
+    .workingHours {
+        order: 1;
+        justify-self: center;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        margin-bottom: 50px;
     }
 
-    .directionsLink {
-        margin-bottom: 50px;
+    .workingHoursTitle {
+        margin-bottom: 10px;
     }
 
-    .contactInfo{
+    .workingHours h2 {
+        margin-bottom: 1px;
+    }
+
+    .contactSection {
+        order: 2;
+        justify-self: center;
+        align-items: center;
+    }
+
+    .footerContactSection {
+        order: 3;
+    }
+
+    .contactInfo {
         display: flex !important;
         flex-direction: column;
         align-items: center;
+        margin-bottom: 20px;
     }
 }
 
 @media (max-width: 480px) {
+    .container {
+        padding: 30px 24px 40px 24px;
+    }
 
-    .slogan{
+    .slogan {
         font-size: 26px;
         margin-bottom: 30px;
     }
 
-    .workingHoursTitle{
+    .workingHoursTitle {
         font-size: 20px;
         font-weight: 200;
         margin-bottom: 12px;
     }
-    
-    .workingHours h2{
+
+    .workingHours h2 {
         font-size: 12px;
         font-weight: 300;
     }
 
-    .directionsText{
-        font-size: 12;
+    .directionsText {
+        font-size: 12px;
     }
 
     .messengerTitle,
     .socialLinksTitle {
         font-size: 12px;
         letter-spacing: 1px;
-    }
-
-    .messengerTitle::before,
-    .messengerTitle::after,
-    .socialLinksTitle::before,
-    .socialLinksTitle::after {
-        width: 16px;
     }
 
     .messengerLinks,

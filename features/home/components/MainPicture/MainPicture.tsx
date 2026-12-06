@@ -10,14 +10,6 @@ export default async function MainPicture(params: { locale: string }) {
     <div
       className={`${styles.container} ${isEnglish ? styles.containerEN : ""}`}
     >
-      <video
-        className={styles.backgroundVideo}
-        src="/videos/Lviv.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-      />
       <div className={styles.overlay}>
         <div
           className={`${styles.containerCenter} ${
