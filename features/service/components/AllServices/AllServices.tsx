@@ -62,8 +62,8 @@ export default function AllServices({
   };
 
   const getFormattedPrice = (service: Service): string => {
-    if (service.price_from && service.price_to) {
-      return t("priceRange", { from: service.price_from, to: service.price_to });
+    if (service.price_from) {
+      return t("priceFrom", { from: service.price_from });
     }
     if (service.price) return t("priceUah", { price: service.price });
     if (service.price_euro) return t("priceEuro", { price: service.price_euro });

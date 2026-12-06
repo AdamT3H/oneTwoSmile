@@ -5,7 +5,7 @@
   "after": "ПІСЛЯ",
   "readMore": "Читати більше",
   "collapse": "Згорнути",
-  "priceRange": "Ціна: від {{from}} до {{to}} грн",
+  "priceFrom": "Ціна: від {{from}} грн",
   "priceUah": "Ціна: {{price}} грн",
   "priceEuro": "Ціна: {{price}} євро",
   "priceUsdt": "Ціна: {{price}} USDT",

@@ -5,7 +5,7 @@
   "after": "AFTER",
   "readMore": "Read more",
   "collapse": "Collapse",
-  "priceRange": "Price: from {{from}} to {{to}} UAH",
+  "priceFrom": "Price: from {{from}} UAH",
   "priceUah": "Price: {{price}} UAH",
   "priceEuro": "Price: {{price}} EUR",
   "priceUsdt": "Price: {{price}} USDT",

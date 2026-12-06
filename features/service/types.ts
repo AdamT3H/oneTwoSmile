@@ -8,7 +8,6 @@ export type Service = {
     description_PL: string;
     price: number | null;
     price_from: number | null;
-    price_to: number | null;
     price_euro: number | null;
     price_usdt: number | null;
     category_id: number;
