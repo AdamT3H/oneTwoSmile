@@ -1,6 +1,7 @@
 const i18nConfig = {
     locales: ['en', 'ua', 'pl'],
-    defaultLocale: 'ua'
+    defaultLocale: 'ua',
+    prefixDefault: true,
 };
 
 export default i18nConfig;

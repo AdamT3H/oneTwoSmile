@@ -8,6 +8,18 @@ import initTranslations from "../i18n";
 import { CookieConsentProvider } from "@/components/CookieConsent/CookieConsentProvider";
 import CookieConsentBanner from "@/components/CookieConsent/CookieConsentBanner";
 import ConsentGate from "@/components/CookieConsent/CookieConsentGate";
+import { notFound } from "next/navigation";
+import i18nConfig from "@/i18nConfig";
+
+const HTML_LANG: Record<string, string> = {
+  ua: "uk",
+  en: "en",
+  pl: "pl",
+};
+
+export function generateStaticParams() {
+  return i18nConfig.locales.map((locale) => ({ locale }));
+}
 
 const montserrat = Montserrat({
   subsets: ["latin", "cyrillic"],
@@ -25,10 +37,14 @@ export default async function LocaleLayout({
 
   const { locale } = await params;
 
+  if (!(i18nConfig.locales as readonly string[]).includes(locale)) {
+    notFound();
+  }
+
   const { resources } = await initTranslations(locale, ["header", "footer", "cookieConsent"]);
 
   return (
-    <html lang={locale} className={montserrat.variable}>
+    <html lang={HTML_LANG[locale] ?? locale} className={montserrat.variable}>
 
       <body>
         <script

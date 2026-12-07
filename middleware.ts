@@ -5,7 +5,8 @@ import i18nConfig from "./i18nConfig";
 export function middleware(request: NextRequest) {
   return i18nRouter(request,{
     ...i18nConfig,
-    localeDetector: false, // Disable automatic locale detection
+    localeDetector: false,
+    serverSetCookie: "never",
   });
 }
 
