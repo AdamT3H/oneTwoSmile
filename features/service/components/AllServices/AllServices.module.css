@@ -217,38 +217,68 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
-.photoGroup {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.singlePhoto {
+.gallery {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 30px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
-.singlePhoto img {
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+.stage {
+  display: grid;
+  width: 100%;
+  max-width: 380px;
+  touch-action: pan-y;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  background: #f1f1f1;
+}
+
+.slide {
+  position: relative;
+  grid-area: 1 / 1;
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  transition: opacity 0.8s ease, transform 1s ease, visibility 0.8s;
+}
+
+.slideActive {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.slideImg {
   object-fit: cover;
 }
 
-.singlePhoto span {
-  margin-top: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #555;
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.photoLabel {
-  font-size: 14px;
-  color: #555;
-  font-weight: 500;
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #d4d4d4;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dotActive {
+  width: 26px;
+  background-image: url("/header/bg.png");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 

@@ -11,8 +11,7 @@ export type Service = {
     price_euro: number | null;
     price_usdt: number | null;
     category_id: number;
-    photo_before: string;
-    photo_after: string;
+    photos: string[];
     easyweek_service_id: string;
 };
   

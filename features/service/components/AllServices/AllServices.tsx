@@ -8,6 +8,83 @@ import { Service, Category } from "../../types";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EasyWeekIntegration from "@/components/EasyWeekIntegration";
 
+function BeforeAfterGallery({
+  photos
+}: {
+  photos: string[];
+}) {
+  const [index, setIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const total = photos.length;
+
+  useEffect(() => {
+    if (total < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = setTimeout(() => {
+      if (document.hidden) return;
+      setIndex((i) => (i + 1) % total);
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, [index, total, 10000]);
+
+  if (total === 0) return null;
+
+  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(diff) > 50) go(diff < 0 ? 1 : -1);
+    touchStartX.current = null;
+  };
+
+  return (
+    <div className={styles.gallery}>
+      <div
+        className={styles.stage}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {photos.map((src, i) => (
+          <div
+            key={src + i}
+            className={`${styles.slide} ${i === index ? styles.slideActive : ""}`}
+            aria-hidden={i !== index}
+          >
+            <Image
+              src={src}
+              alt="Befor and after photo"
+              fill
+              sizes="(max-width: 480px) 90vw, 380px"
+              className={styles.slideImg}
+            />
+          </div>
+        ))}
+      </div>
+
+      {total > 1 && (
+        <div className={styles.dots}>
+          {photos.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
+              onClick={() => setIndex(i)}
+              aria-label={`${i + 1} / ${total}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AllServices({
   services,
   categories,
@@ -215,26 +292,13 @@ export default function AllServices({
                 }}
               ></p>
               {expandedServices[service.id] && (
-                <div className={styles.photoGroup}>
-                  <div className={styles.singlePhoto}>
-                    <Image
-                      src={service.photo_before}
-                      alt="Before"
-                      width={250}
-                      height={200}
-                    />
-                    <span>{t("before")}</span>
-                  </div>
-                  <div className={styles.singlePhoto}>
-                    <Image
-                      src={service.photo_after}
-                      alt="After"
-                      width={250}
-                      height={200}
-                    />
-                    <span>{t("after")}</span>
-                  </div>
-                </div>
+                <BeforeAfterGallery
+                  photos={
+                    service.photos?.length
+                      ? service.photos
+                      : []
+                  }
+                />
               )}
               <button
                 className={styles.toggleButton}

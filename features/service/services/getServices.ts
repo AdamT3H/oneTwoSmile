@@ -12,7 +12,6 @@ export default async function getServices(
     query = query.eq("category_id", category)
   }
 
-
   const { data, error } = await query;
 
   if (error) {
