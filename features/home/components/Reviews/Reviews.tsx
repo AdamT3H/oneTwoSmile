@@ -3,8 +3,9 @@
 import styles from "./Reviews.module.css";
 import "swiper/css";
 import "swiper/css/navigation";
+import "swiper/css/pagination";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import { useTranslation } from "react-i18next";
 
 type Review = {
@@ -56,8 +57,9 @@ function Reviews() {
 
       <div className={styles.sliderWrapper}>
         <Swiper
-          modules={[Navigation, Autoplay]}
+          modules={[Navigation, Autoplay, Pagination]}
           navigation
+          pagination={{clickable: true}}
           loop
           autoplay={{
             delay: 5000,
@@ -66,6 +68,7 @@ function Reviews() {
           }}
           spaceBetween={50}
           slidesPerView={1}
+          className={styles.swiper}
         >
           {reviewsData.map((review, index) => (
             <SwiperSlide key={index}>

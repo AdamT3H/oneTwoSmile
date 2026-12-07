@@ -1,0 +1,78 @@
+.swiper {
+    --swiper-navigation-size: 24px;
+    --swiper-navigation-color: #fff;
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.45;
+
+    width: 100%;
+    min-height: 500px;
+}
+
+.slide {
+    height: auto;
+    min-height: 500px;
+}
+
+.swiper :global(.swiper-button-prev),
+.swiper :global(.swiper-button-next) {
+    width: 46px;
+    height: 46px;
+    transition: transform 0.3s ease;
+}
+
+.swiper :global(.swiper-button-prev) {
+    left: 24px;
+}
+
+.swiper :global(.swiper-button-next) {
+    right: 24px;
+}
+
+.swiper :global(.swiper-button-prev:hover),
+.swiper :global(.swiper-button-next:hover) {
+    transform: scale(1.5);
+}
+
+.swiper :global(.swiper-button-prev::after),
+.swiper :global(.swiper-button-next::after) {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* крапки */
+.swiper :global(.swiper-pagination) {
+    bottom: 20px;
+}
+
+.swiper :global(.swiper-pagination-bullet) {
+    width: 8px;
+    height: 8px;
+}
+
+.swiper :global(.swiper-pagination-bullet-active) {
+    width: 24px;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .swiper :global(.swiper-button-prev),
+    .swiper :global(.swiper-button-next) {
+        width: 32px;
+        height: 32px;
+    }
+
+    .swiper :global(.swiper-button-prev) {
+        left: 8px;
+    }
+
+    .swiper :global(.swiper-button-next) {
+        right: 8px;
+    }
+
+    .swiper :global(.swiper-button-prev::after),
+    .swiper :global(.swiper-button-next::after) {
+        font-size: 12px;
+    }
+}

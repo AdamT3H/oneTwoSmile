@@ -49,6 +49,7 @@
   padding: 0 70px;
   box-sizing: border-box;
   position: relative;
+  --swiper-navigation-size: 24px;
 }
 
 .swiper {
@@ -169,10 +170,12 @@
 
 .sliderWrapper :global(.swiper-button-prev) {
   left: 10px;
+  transition: transform 0.3s ease;
 }
 
 .sliderWrapper :global(.swiper-button-next) {
   right: 10px;
+  transition: transform 0.3s ease;
 }
 
 .sliderWrapper :global(.swiper-button-prev::after),
@@ -180,6 +183,12 @@
   font-size: 16px;
   font-weight: 700;
 }
+
+.swiper :global(.swiper-button-prev:hover),
+.swiper :global(.swiper-button-next:hover) {
+    transform: scale(1.5);
+}
+
 
 .sliderWrapper :global(.swiper-button-disabled) {
   opacity: 0.3;
