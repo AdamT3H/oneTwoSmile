@@ -37,11 +37,16 @@ body {
   align-items: center;
 }
 
-/* @media (max-width: 900px) {
-  .swiper-button-prev,
-  .swiper-button-next,
-  .swiper-button-prev::after,
-  .swiper-button-next::after {
-    display: none !important;
-  }
-} */
+/* Головна секція */
+.page-section {
+  width: 100%;
+  margin-bottom: 150px;
+}
+
+/* Внутрішній контейнер */
+.page-content {
+  width: 100%;
+  max-width: 1500px;
+  box-sizing: border-box;
+  padding: 0px 20px;
+}

@@ -75,4 +75,9 @@
     .swiper :global(.swiper-button-next::after) {
         font-size: 12px;
     }
+
+    .swiper,
+    .slide {
+        min-height: 430px;
+    }
 }

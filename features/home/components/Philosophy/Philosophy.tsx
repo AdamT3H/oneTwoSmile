@@ -2,83 +2,85 @@ import styles from "./Philosophy.module.css";
 import initTranslations from "@/app/i18n";
 
 async function Philosophy(params: { locale: string }) {
-  const { t } = await initTranslations(params.locale, ["mainPicture"]);
-  
+  const { t } = await initTranslations(params.locale, ["philosophy"]);
+
   return (
-    <div className={styles.container}>
-      <h1 className={styles.mainText}>{t('philosophyTitle')}</h1>
-      <div className={styles.underline}></div>
+    <section className="page-section">
+      <div className={`page-content ${styles.container}`}>
+        <div className={styles.introSection}>
+          <h1 className={styles.mainText}>
+            Місце, де тобі все зрозуміло
+          </h1>
 
-      <div className={styles.OneTwoSmileContainer}>
-        <div className={styles.logoRow}>
-          <img
-            src="/header/ONE_trimmed.png"
-            alt="ONE"
-            className={styles.logoWord}
-          />
-          <img
-            src="/header/TWO_trimmed.png"
-            alt="TWO"
-            className={styles.logoWord}
-          />
-          <img
-            src="/header/SMILE_trimmed.png"
-            alt="SMILE"
-            className={styles.logoWord}
-          />
-        </div>
-        <div className={styles.slogan}>
-          —&nbsp;&nbsp;&nbsp;{t('slogan')}
-        </div>
-      </div>
+          <div className={styles.underline}></div>
 
-      <div className={styles.secondaryContainer}>
-        {t('secondaryContainer')}
-      </div>
-
-      <div className={styles.logoTextExp}>
-        <div className={styles.logoTextExpElem}>
-          <img
-            src="/header/ONE_trimmed.png"
-            alt="ONE"
-            className={styles.logoWord}
-          />
-          <p className={styles.logoTextExpElemText}>
-            —&nbsp;&nbsp;&nbsp;{t('oneTextPhone')}
-            <span className={styles.onlyDesktop}> {t('oneText')}</span>
+          <p className={styles.subtext}>
+            <span className={styles.brand}>ONE TWO SMILE</span>
+            {" "}— три кроки до здорової усмішки
           </p>
         </div>
 
-        <div className={styles.logoTextExpElem}>
-          <img
-            src="/header/TWO_trimmed.png"
-            alt="TWO"
-            className={styles.logoWord}
-          />
-          <p className={styles.logoTextExpElemText}>
-            —&nbsp;&nbsp;&nbsp;{t('twoTextPhone')}
-            <span className={styles.onlyDesktop}> {t('twoText')}</span>
-          </p>
-        </div>
+        {/* <div className={styles.cards}>
+          <div className={styles.card}>
+            <div className={styles.leftSide}>
+              ONE
+            </div>
+            <div className={styles.rightSide}>
+              <p>Знайомство та діагностика</p>
+              <p>Розповідаєш, що тебе турбує, а лікар уважно оглядає, проводить необхідну діагностику та пояснює, що відбувається із зубами. Без поспіху й незрозумілих термінів</p>
+            </div>
+          </div>
+        </div> */}
 
-        <div className={styles.logoTextExpElem}>
-          <img
-            src="/header/SMILE_trimmed.png"
-            alt="SMILE"
-            className={styles.logoWord}
-          />
-          <p className={styles.logoTextExpElemText}>
-            —&nbsp;&nbsp;&nbsp;{t('smileTextPhone')}
-            <span className={styles.onlyDesktop}> {t('smileText')}</span>
-          </p>
+        <div className={styles.cards}>
+          <article className={styles.card}>
+            <div className={styles.leftSide} style={{ backgroundImage: 'url("/main/DSC_0060.JPG")' }}>
+              <span className={styles.stepLabel}>ONE</span>
+            </div>
+            <div className={styles.rightSide}>
+              <h2 className={styles.cardTitle}>Знайомство та діагностика</h2>
+              <p className={styles.cardText}>
+                Розповідаєш, що тебе турбує, а лікар уважно оглядає, проводить
+                необхідну діагностику та пояснює, що відбувається із зубами. Без
+                поспіху й незрозумілих термінів.
+              </p>
+            </div>
+          </article>
+
+          <article className={styles.card}>
+            <div className={styles.leftSide} style={{ backgroundImage: 'url("/main/DSC_0857.JPG")' }}>
+              <span className={styles.stepLabel}>TWO</span>
+            </div>
+            <div className={styles.rightSide}>
+              <h2 className={styles.cardTitle}>Узгоджуємо план лікування</h2>
+              <p className={styles.cardText}>
+                Ти знаєш, які процедури потрібні, у якій послідовності вони
+                відбуватимуться та скільки коштуватимуть. Лікар відповідає на
+                запитання й допомагає обрати рішення з урахуванням твоєї
+                ситуації.
+              </p>
+            </div>
+          </article>
+
+          <article className={styles.card}>
+            <div className={styles.leftSide} style={{ backgroundImage: 'url("/main/DSC_1032.JPG")' }}>
+              <span className={styles.stepLabel}>SMILE</span>
+            </div>
+            <div className={styles.rightSide}>
+              <h2 className={styles.cardTitle}>
+                Лікуємо з турботою про результат і твій комфорт
+              </h2>
+              <p className={styles.cardText}>
+                Наші досвідчені лікарі працюють із сучасним обладнанням та
+                якісними матеріалами. Ми уважні до деталей і дбаємо, щоб ти
+                почувалася спокійно не лише після лікування, а й під час кожного
+                візиту.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
-
-      <div className={styles.finalWords}>
-        <p className={styles.finalWordsText}>{t('finalText1')}</p>
-        <p className={styles.finalWordsText}>{t('finalText2')}</p>
-      </div>
-    </div>
+    </section>
   );
 }
 

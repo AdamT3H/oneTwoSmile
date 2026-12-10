@@ -24,7 +24,7 @@
 }
 
 .underline {
-  width: 50%;
+  width: 350px;
   height: 4px;
   background-image: url("/header/bg.png");
   filter: saturate(2);
@@ -217,13 +217,16 @@
 @media (max-width: 768px) {
   .lead {
     font-size: 1.75rem;
-    margin-bottom: 28px;
+  }
+
+  .underline {
+    width: 200px;
   }
 
   .subtext {
-    font-size: 1.05rem;
+    font-size: 16px;
     line-height: 1.6;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .introSection {
@@ -242,7 +245,7 @@
 
 @media (max-width: 550px) {
   .lead {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   .text {
