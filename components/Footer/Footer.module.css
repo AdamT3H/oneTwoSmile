@@ -421,11 +421,6 @@
         margin-bottom: 30px;
     }
 
-    .socialLinks,
-    .messengerLinks {
-        gap: 30px;
-    }
-
     .footerContactSection {
         font-size: 14px;
     }
@@ -513,6 +508,6 @@
 
     .messengerLinks,
     .socialLinks {
-        gap: 20px;
+        gap: 40px;
     }
 }
