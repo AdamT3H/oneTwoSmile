@@ -50,6 +50,11 @@
     width: 210px;
 }
 
+.address {
+  display: inline-block;
+  font-size: 9px;
+}
+
 .burgerOptionsMain,
 .burgerOptionsTeam, 
 .burgerOptionsMed,

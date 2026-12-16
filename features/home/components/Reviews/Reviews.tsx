@@ -45,64 +45,66 @@ function Reviews() {
   const { t } = useTranslation("slider");
 
   return (
-    <div className={styles.container}>
-      <div className={styles.introSection}>
-        <p className={styles.lead}>{t("lead")}</p>
-        <div className={styles.underline}></div>
+    <section className="page-section">
+      <div className={styles.container}>
+        <div className={styles.introSection}>
+          <p className={styles.lead}>{t("lead")}</p>
+          <div className={styles.underline}></div>
 
-        <p className={styles.subtext}>
-          {t('subtext.line1')} <br /> {t('subtext.line2')}
-        </p>
-      </div>
+          <p className={styles.subtext}>
+            {t('subtext.line1')} <br /> {t('subtext.line2')}
+          </p>
+        </div>
 
-      <div className={styles.sliderWrapper}>
-        <Swiper
-          modules={[Navigation, Autoplay, Pagination]}
-          navigation
-          pagination={{clickable: true}}
-          loop
-          autoplay={{
-            delay: 5000,
-            pauseOnMouseEnter: true,
-            disableOnInteraction: false,
-          }}
-          spaceBetween={50}
-          slidesPerView={1}
-          className={styles.swiper}
-        >
-          {reviewsData.map((review, index) => (
-            <SwiperSlide key={index}>
-              <article className={styles.card}>
-                <span className={styles.quoteMark} aria-hidden="true">
-                  “
-                </span>
+        <div className={styles.sliderWrapper}>
+          <Swiper
+            modules={[Navigation, Autoplay, Pagination]}
+            navigation
+            pagination={{clickable: true}}
+            loop
+            autoplay={{
+              delay: 5000,
+              pauseOnMouseEnter: true,
+              disableOnInteraction: false,
+            }}
+            spaceBetween={50}
+            slidesPerView={1}
+            className={styles.swiper}
+          >
+            {reviewsData.map((review, index) => (
+              <SwiperSlide key={index}>
+                <article className={styles.card}>
+                  <span className={styles.quoteMark} aria-hidden="true">
+                    “
+                  </span>
 
-                <Stars rating={review.rating} />
+                  <Stars rating={review.rating} />
 
-                <p className={styles.text}>{t(review.text)}</p>
+                  <p className={styles.text}>{t(review.text)}</p>
 
-                <div className={styles.footer}>
-                  <div className={styles.avatar}>
-                    {review.name.trim().charAt(0).toUpperCase()}
+                  <div className={styles.footer}>
+                    <div className={styles.avatar}>
+                      {review.name.trim().charAt(0).toUpperCase()}
+                    </div>
+                    <div className={styles.author}>
+                      <span className={styles.name}>{review.name}</span>
+                      <a
+                        href={review.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.googleLink}
+                      >
+                        {t("readOnGoogle", { defaultValue: "Перейти на відгук" })}
+                      </a>
+                    </div>
                   </div>
-                  <div className={styles.author}>
-                    <span className={styles.name}>{review.name}</span>
-                    <a
-                      href={review.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.googleLink}
-                    >
-                      {t("readOnGoogle", { defaultValue: "Перейти на відгук" })}
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

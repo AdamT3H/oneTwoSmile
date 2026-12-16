@@ -7,7 +7,7 @@
     position: relative;
     display: flex;
     max-width: none;
-    margin-bottom: 70px;
+    margin-bottom: 90px;
     max-height: 500px;
 }
 
@@ -247,6 +247,7 @@
         align-items: center;
         justify-content: center;
         max-height: 430px;
+        margin-bottom: 70px;
     }
 
     .overlay {

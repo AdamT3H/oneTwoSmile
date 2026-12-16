@@ -109,34 +109,28 @@ export default function Footer() {
               />
               <div>{clinicInfo.phone}</div>
             </div>
-            <div className={styles.address}>
-              {t("address")}
-            </div>
           </div>
 
-          <div className={styles.directionsLink}>
-            <Image
-              className={`${styles.directionsArrowStart} ${styles.animate}`}
-              src="/footer/arrow-png-image-start.png"
-              width={55}
-              height={30}
-              alt="Get directions"
-            />
-            <Link
+          <div className={styles.location}>
+            <a
               href="https://maps.app.goo.gl/bnpUocXTCRD4bthe8"
-              className={styles.directionsText}
+              className={styles.address}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("footer:route")}
-            </Link>
-            <Image
-              className={`${styles.directionsArrowEnd} ${styles.animate}`}
-              src="/footer/arrow-png-image-end.png"
-              width={55}
-              height={30}
-              alt="Get directions"
-            />
+              <span>{t("address")}</span>
+            </a>
+
+            <div className={styles.directionsLink}>
+              <Link
+                href="https://maps.app.goo.gl/bnpUocXTCRD4bthe8"
+                className={styles.directionsText}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("footer:route")}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

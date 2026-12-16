@@ -108,6 +108,53 @@
     margin-bottom: 40px;
 }
 
+.location {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.address {
+  max-width: 260px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #888;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.address:hover {
+  color: #2e2e2e;
+}
+
+.directionsLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.directionsText {
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #2e2e2e;
+  background-image: url("/header/bg.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.directionsText:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
 .phoneRow {
     display: flex;
     align-items: center;
@@ -115,53 +162,6 @@
     margin-bottom: 5px;
 }
 
-.address {
-    font-size: 9px;
-    text-align: center;
-}
-
-.directionsLink {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    text-align: right;
-}
-
-.directionsText {
-    font-size: 14px;
-    font-weight: 300;
-}
-
-.directionsArrowEnd,
-.directionsArrowStart {
-    height: 6px !important;
-}
-
-.directionsText:hover + .directionsArrowEnd.animate,
-.directionsText:hover ~ .directionsArrowStart.animate {
-    animation: goArrow 0.6s;
-}
-
-@keyframes goArrow {
-    0% {
-        transform: translateX(0%);
-    }
-    40% {
-        transform: translateX(8%);
-    }
-    60% {
-        transform: translateX(4%);
-    }
-    80% {
-        transform: translateX(6%);
-    }
-    100% {
-        transform: translateX(0%);
-    }
-}
-
-/* ===== Іконки месенджерів і соцмереж ===== */
 .viberLink,
 .telegramLink,
 .whatsappLink {
@@ -172,7 +172,8 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .viberLink    { background-position: left; }
@@ -210,6 +211,7 @@
 .telegramLink:hover,
 .whatsappLink:hover {
     transform: scale(1.1);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.16);
 }
 
 .instagramLink {
@@ -221,7 +223,8 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .instagramLink::before {
@@ -248,6 +251,7 @@
 
 .instagramLink:hover {
     transform: scale(1.1);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.16);
 }
 
 .youtubeLink {
@@ -259,7 +263,8 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .youtubeLink::before {
@@ -286,6 +291,7 @@
 
 .youtubeLink:hover {
     transform: scale(1.1);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.16);
 }
 
 .facebookLink {
@@ -297,7 +303,8 @@
     background-size: cover;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .facebookLink::before {
@@ -324,6 +331,7 @@
 
 .facebookLink:hover {
     transform: scale(1.1);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.16);
 }
 
 /* іконки всередині кружечків */
@@ -495,10 +503,6 @@
     .workingHours h2 {
         font-size: 12px;
         font-weight: 300;
-    }
-
-    .directionsText {
-        font-size: 12px;
     }
 
     .messengerTitle,

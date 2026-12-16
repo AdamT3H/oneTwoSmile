@@ -138,9 +138,14 @@ export default function Header() {
               />
               <span>+38 097 477 47 49</span>
             </a>
-            <div style={{ fontSize: "9px", display: "inline-block" }}>
-            {t("address")}
-            </div>
+            <a
+              href="https://maps.app.goo.gl/bnpUocXTCRD4bthe8"
+              className={styles.address}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("address")}
+            </a>
           </div>
         </div>
       </header>
