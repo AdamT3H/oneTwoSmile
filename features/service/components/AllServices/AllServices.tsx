@@ -138,13 +138,22 @@ export default function AllServices({
     return ua;
   };
 
+  const formatNumber = (value: number | string): string => {
+    const num = Number(value);
+    if (Number.isNaN(num)) return String(value);
+
+    return new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 2 })
+      .format(num)
+      .replace(/\u00A0/g, " ");
+  };
+
   const getFormattedPrice = (service: Service): string => {
     if (service.price_from) {
-      return t("priceFrom", { from: service.price_from });
+      return t("priceFrom", { from: formatNumber(service.price_from) });
     }
-    if (service.price) return t("priceUah", { price: service.price });
-    if (service.price_euro) return t("priceEuro", { price: service.price_euro });
-    if (service.price_usdt) return t("priceUsdt", { price: service.price_usdt });
+    if (service.price) return t("priceUah", { price: formatNumber(service.price) });
+    if (service.price_euro) return t("priceEuro", { price: formatNumber(service.price_euro) });
+    if (service.price_usdt) return t("priceUsdt", { price: formatNumber(service.price_usdt) });
     return t("priceNotAvailable");
   };
 
