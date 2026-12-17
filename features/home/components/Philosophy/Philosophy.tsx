@@ -48,7 +48,7 @@ async function Philosophy(params: { locale: string }) {
           </article>
 
           <article className={styles.card}>
-            <div className={styles.leftSide} style={{ backgroundImage: 'url("/main/DSC_0857.JPG")' }}>
+            <div className={styles.leftSide} style={{ backgroundImage: 'url("/main/DSC_0857.png")' }}>
               <span className={styles.stepLabel}>TWO</span>
             </div>
             <div className={styles.rightSide}>
