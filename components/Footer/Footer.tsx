@@ -48,6 +48,7 @@ export default function Footer() {
             <a 
               href={clinicInfo.viber} 
               className={styles.viberLink} 
+              target="_blank"
               aria-label="Viber"
             >
               <Image src="/footer/viberLogo.png" alt="Viber" width={20} height={20} />
@@ -66,7 +67,7 @@ export default function Footer() {
           </div>
 
           <h2>
-            <a href={`mailto:${clinicInfo.email}`} className={styles.emailLink}>
+            <a href={`mailto:${clinicInfo.email}`} className={styles.emailLink} target="_blank">
               {clinicInfo.email}
             </a>
           </h2>
@@ -74,7 +75,7 @@ export default function Footer() {
           <span className={styles.socialLinksTitle}>Наші соціальні мережі</span>
 
           <div className={styles.socialLinks}>
-            <Link href={clinicInfo.instagram} className={styles.instagramLink}>
+            <Link href={clinicInfo.instagram} className={styles.instagramLink} target="_blank">
               <Image
                 src="/footer/instagramLogo.png"
                 alt="Логотип Instagram"
@@ -82,7 +83,7 @@ export default function Footer() {
                 height={20}
               />
             </Link>
-            <Link href={clinicInfo.youtube} className={styles.youtubeLink}>
+            <Link href={clinicInfo.youtube} className={styles.youtubeLink} target="_blank">
               <Image
                 src="/footer/youtube-logo.png"
                 alt="Логотип YouTube"
@@ -90,7 +91,7 @@ export default function Footer() {
                 height={20}
               />
             </Link>
-            <Link href={clinicInfo.facebook} className={styles.facebookLink}>
+            <Link href={clinicInfo.facebook} className={styles.facebookLink} target="_blank">
               <Image
                 src="/footer/facebook-logo-108.png"
                 alt="Логотип Facebook"
