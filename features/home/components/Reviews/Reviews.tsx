@@ -94,7 +94,7 @@ function Reviews() {
                         rel="noopener noreferrer"
                         className={styles.googleLink}
                       >
-                        {t("readOnGoogle", { defaultValue: "Перейти на відгук" })}
+                        {t("readOnGoogle")}
                       </a>
                     </div>
                   </div>
@@ -102,6 +102,21 @@ function Reviews() {
               </SwiperSlide>
             ))}
           </Swiper>
+        </div>
+
+        <div className={styles.reviewCta}>
+          <p className={styles.reviewCtaText}>
+            {t("leaveReview.text")}
+          </p>
+
+          <a
+            href="https://g.page/r/CZG7DRhLKIq9EBM/review"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.reviewBtn}
+          >
+            {t("leaveReview.button")}
+          </a>
         </div>
       </div>
     </section>

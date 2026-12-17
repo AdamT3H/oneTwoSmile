@@ -34,5 +34,9 @@
   },
   "slide10": {
     "quote": "A great clinic with an individual approach to every client. I go to appointments like it's a holiday! It's very clean and tidy inside."
+  },
+  "leaveReview": {
+    "text": "We would be grateful for your feedback",
+    "button": "Write a review"
   }
 }
