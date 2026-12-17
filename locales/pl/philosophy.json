@@ -1,3 +1,18 @@
 {
-
+  "title": "Miejsce, w którym wszystko jest dla Ciebie jasne",
+  "subtext": "trzy kroki do zdrowego uśmiechu",
+  "steps": {
+    "one": {
+      "title": "Zapoznanie i diagnostyka",
+      "text": "Opowiadasz, co Cię niepokoi, a lekarz dokładnie bada, przeprowadza niezbędną diagnostykę i wyjaśnia, co dzieje się z zębami. Bez pośpiechu i niezrozumiałych terminów."
+    },
+    "two": {
+      "title": "Uzgadniamy plan leczenia",
+      "text": "Wiesz, jakie zabiegi są potrzebne, w jakiej kolejności będą wykonywane i ile będą kosztować. Lekarz odpowiada na pytania i pomaga wybrać rozwiązanie dostosowane do Twojej sytuacji."
+    },
+    "smile": {
+      "title": "Leczymy z troską o efekt i Twój komfort",
+      "text": "Nasi doświadczeni lekarze pracują na nowoczesnym sprzęcie i wysokiej jakości materiałach. Dbamy o szczegóły i o to, abyś czuł się komfortowo nie tylko po leczeniu, ale także podczas każdej wizyty."
+    }
+  }
 }

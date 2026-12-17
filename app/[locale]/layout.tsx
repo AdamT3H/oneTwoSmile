@@ -45,7 +45,10 @@ export default async function LocaleLayout({
 
   return (
     <html lang={HTML_LANG[locale] ?? locale} className={montserrat.variable}>
-
+      <head>
+        <link rel="preconnect" href="https://widget.easyweek.io" crossOrigin="" />
+      </head>
+      
       <body>
         <script
           type="application/ld+json"

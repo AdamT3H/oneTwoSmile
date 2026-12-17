@@ -1,3 +1,18 @@
 {
-
+  "title": "A place where everything is clear to you",
+  "subtext": "three steps to a healthy smile",
+  "steps": {
+    "one": {
+      "title": "Introduction and diagnostics",
+      "text": "You tell us what concerns you, and the doctor carefully examines you, performs the necessary diagnostics and explains what is going on with your teeth. No rush and no confusing terminology."
+    },
+    "two": {
+      "title": "Agreeing on a treatment plan",
+      "text": "You know which procedures are needed, in what order they will take place and how much they will cost. The doctor answers your questions and helps you choose a solution that fits your situation."
+    },
+    "smile": {
+      "title": "We treat with care for the result and your comfort",
+      "text": "Our experienced doctors work with modern equipment and quality materials. We pay attention to detail and make sure you feel comfortable not only after treatment, but during every visit."
+    }
+  }
 }
