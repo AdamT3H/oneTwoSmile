@@ -57,7 +57,7 @@ export default function CategorySection({
                           ? "/shop/likeRed.png"
                           : "/shop/like.png"
                       }
-                      alt="Liked products"
+                      alt={likedProducts.includes(product.id) ? "Видалити товар з обраного" : "Додати товар в обране"}
                       width={20}
                       height={20}
                       className={`${styles.heartImage} ${
@@ -75,7 +75,7 @@ export default function CategorySection({
                           ? "/shop/cartBlue.png"
                           : "/shop/cart.png"
                       }
-                      alt="Shopping cart"
+                      alt={cartedProducts.some((p) => p.id === product.id) ? "Видалити товар з кошика" : "Додати товар у кошик"}
                       width={20}
                       height={20}
                       className={`${styles.cartImage} ${
@@ -92,7 +92,7 @@ export default function CategorySection({
                   <div className={styles.productImageWrapper}>
                     <Image
                       src={product.main_image_url}
-                      alt={product.title}
+                      alt={product.title ? `Фотографія товару: ${product.title}` : "Фотографія товару"}
                       width={160}
                       height={160}
                       className={styles.productImage}

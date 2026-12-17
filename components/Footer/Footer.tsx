@@ -65,7 +65,11 @@ export default function Footer() {
 
           </div>
 
-          <h2>{clinicInfo.email}</h2>
+          <h2>
+            <a href={`mailto:${clinicInfo.email}`} className={styles.emailLink}>
+              {clinicInfo.email}
+            </a>
+          </h2>
 
           <span className={styles.socialLinksTitle}>Наші соціальні мережі</span>
 
@@ -73,7 +77,7 @@ export default function Footer() {
             <Link href={clinicInfo.instagram} className={styles.instagramLink}>
               <Image
                 src="/footer/instagramLogo.png"
-                alt="Instagram Logo"
+                alt="Логотип Instagram"
                 width={20}
                 height={20}
               />
@@ -81,7 +85,7 @@ export default function Footer() {
             <Link href={clinicInfo.youtube} className={styles.youtubeLink}>
               <Image
                 src="/footer/youtube-logo.png"
-                alt="Youtube Logo"
+                alt="Логотип YouTube"
                 width={20}
                 height={20}
               />
@@ -89,7 +93,7 @@ export default function Footer() {
             <Link href={clinicInfo.facebook} className={styles.facebookLink}>
               <Image
                 src="/footer/facebook-logo-108.png"
-                alt="Facebook Logo"
+                alt="Логотип Facebook"
                 width={20}
                 height={20}
               />
@@ -102,7 +106,7 @@ export default function Footer() {
             <div className={styles.phoneRow}>
               <Image
                 src="/header/Phone.png"
-                alt="Header Background"
+                alt="Телефон клініки"
                 width={13}
                 height={0}
                 objectFit="cover"

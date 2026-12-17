@@ -18,7 +18,7 @@ export default async function Banner({
       <div className={styles.logoWrapper}>
         <Image
           src="/header/Logo.png"
-          alt="Company Logo"
+          alt="Логотип клініки One Two Smile"
           width={150}
           height={150}
           priority

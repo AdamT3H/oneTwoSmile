@@ -133,7 +133,7 @@ export default function CategoryContent({
                               ? "/shop/likeRed.png"
                               : "/shop/like.png"
                           }
-                          alt="Liked products"
+                          alt={likedProducts.includes(product.id) ? "Видалити товар з обраного" : "Додати товар в обране"}
                           width={20}
                           height={20}
                           className={`${styles.heartImage} ${
@@ -152,7 +152,7 @@ export default function CategoryContent({
                               ? "/shop/cartBlue.png"
                               : "/shop/cart.png"
                           }
-                          alt="Shopping cart"
+                          alt={cartedProducts.some((p) => p.id === product.id) ? "Видалити товар з кошика" : "Додати товар у кошик"}
                           width={20}
                           height={20}
                           className={`${styles.cartImage} ${
@@ -168,7 +168,7 @@ export default function CategoryContent({
                       <div className={styles.productImageWrapper}>
                         <img
                           src={product.main_image_url}
-                          alt={product.title}
+                          alt={product.title ? `Фотографія товару: ${product.title}` : "Фотографія товару"}
                           className={styles.productImage}
                         />
                       </div>

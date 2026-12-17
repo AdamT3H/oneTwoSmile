@@ -97,7 +97,7 @@ export default function CartContent({ locale }: { locale: string }) {
                   <Link href={`/${locale}/shop/product/${cartedProduct.id}`}>
                     <Image
                       src={cartedProduct.main_image_url}
-                      alt={cartedProduct.title}
+                      alt={cartedProduct.title ? `Фотографія товару: ${cartedProduct.title}` : "Фотографія товару"}
                       width={110}
                       height={110}
                       className={styles.productImage}

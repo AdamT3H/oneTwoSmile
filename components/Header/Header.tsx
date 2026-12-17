@@ -29,7 +29,7 @@ export default function Header() {
             <Link href={localizedPath("/")} className={styles.logo}>
               <Image
                 src="/header/Logo.svg"
-                alt="Header Background"
+                alt="Логотип клініки One Two Smile"
                 width={80}
                 height={0}
                 objectFit="cover"
@@ -110,7 +110,7 @@ export default function Header() {
             >
               {t("more")}
               <Image
-                alt="Open more"
+                alt="Більше опцій"
                 src="/header/arrow.png"
                 width={10}
                 height={0}
@@ -131,7 +131,7 @@ export default function Header() {
             >
               <Image
                 src="/header/Phone.png"
-                alt="Header Background"
+                alt="Телефон клініки"
                 width={13}
                 height={0}
                 objectFit="cover"

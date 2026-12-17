@@ -5,24 +5,19 @@ import HeroSlider from "../HeroSlider/HeroSlider";
 
 export default async function MainPicture(params: { locale: string }) {
   const { t } = await initTranslations(params.locale, ["home"]);
-  const isEnglish = params.locale === "en";
 
   const mainSlide = (
     <div className={styles.slideMain}>
       <div className={styles.overlay}>
-        <div
-          className={`${styles.containerCenter} ${
-            isEnglish ? styles.containerCenterENG : ""
-          }`}
-        >
+        <div className={styles.containerCenter}>
           <Image
-            className={`${styles.logoPic} ${isEnglish ? styles.logoPicEN : ""}`}
+            className={styles.logoPic}
             src="/header/LogoW.png"
             width={170}
             height={170}
-            alt="Logo"
+            alt="Логотип клініки One Two Smile"
           />
-          <div className={isEnglish ? styles.sloganEN : styles.slogan}>
+          <div className={styles.slogan}>
             {t("slogan")
               .split("\n")
               .map((line: string, i: number) => (
@@ -34,26 +29,14 @@ export default async function MainPicture(params: { locale: string }) {
           </div>
         </div>
 
-        <div
-          className={`${styles.containerEndButton} ${
-            isEnglish ? styles.containerEndButtonENG : ""
-          }`}
-        >
-          <div
-            className={`${styles.containerEnd} ${
-              isEnglish ? styles.containerEndENG : ""
-            }`}
-          >
+        <div className={styles.containerEndButton}>
+          <div className={styles.containerEnd}>
             {t("approach360")}
           </div>
-          <button id={styles.OnlineBookingBtnId} className="OnlineBookingBtn">
+          <button className={`${styles.bookBtn} OnlineBookingBtn`}>
             {t("onlineBooking")}
           </button>
         </div>
-
-        <button id={styles.OnlineBookingBtnId2} className="OnlineBookingBtn">
-          {t("onlineBooking")}
-        </button>
       </div>
     </div>
   );
@@ -75,9 +58,7 @@ export default async function MainPicture(params: { locale: string }) {
   ];
 
   return (
-    <div
-      className={`${styles.container} ${isEnglish ? styles.containerEN : ""}`}
-    >
+    <div className={styles.container}>
       <HeroSlider slides={[mainSlide, ...extraSlides]} />
     </div>
  

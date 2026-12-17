@@ -35,7 +35,7 @@ export default function Detail() {
           <div className={styles.imageWrapper}>
             <Image
               src={medicalTourism.photo}
-              alt={medicalTourism.name}
+              alt={`Фотографія послуги: ${medicalTourism.name}`}
               fill
               className={styles.image}
             />

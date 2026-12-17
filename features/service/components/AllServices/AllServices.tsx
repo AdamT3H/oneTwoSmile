@@ -59,7 +59,7 @@ function BeforeAfterGallery({
           >
             <Image
               src={src}
-              alt="Befor and after photo"
+              alt={`Фото до та після процедури ${i + 1}`}
               fill
               sizes="(max-width: 480px) 90vw, 380px"
               className={styles.slideImg}

@@ -135,7 +135,7 @@ export default function ProductPageContent({ params }: ProductPageProps) {
                   <div className={styles.imageWrapper}>
                     <Image
                       src={mainImage}
-                      alt={product.title}
+                      alt={product.title ? `Фотографія товару: ${product.title}` : "Фотографія товару"}
                       fill
                       className={styles.image}
                     />
@@ -145,7 +145,7 @@ export default function ProductPageContent({ params }: ProductPageProps) {
                       <div key={index} className={styles.thumbnailWrapper}>
                         <Image
                           src={img}
-                          alt={`Мініатюра ${index + 1}`}
+                          alt={`${product.title ? `Фотографія товару: ${product.title}` : "Фотографія товару"}, мініатюра ${index + 1}`}
                           width={60}
                           height={60}
                           className={styles.thumbnail}
@@ -220,7 +220,7 @@ export default function ProductPageContent({ params }: ProductPageProps) {
                               ? "/shop/likeRed.png"
                               : "/shop/like.png"
                           }
-                          alt="Liked products"
+                          alt={likedProducts.includes(product.id) ? "Видалити товар з обраного" : "Додати товар в обране"}
                           width={23}
                           height={23}
                           className={`${styles.heartImage} ${

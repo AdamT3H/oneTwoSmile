@@ -71,7 +71,7 @@ export default function ShopNav({
               <Link href={`/${locale}/shop`} className={styles.shopLinkButton}>
                 <Image
                   src="/shop/homeButton.png"
-                  alt="Go back to shoping main page"
+                  alt="Повернутися до магазину"
                   className={styles.shopLinkButtonImg}
                   width={32}
                   height={32}
@@ -88,7 +88,7 @@ export default function ShopNav({
                 >
                   <Image
                     src="/shop/like.png"
-                    alt="Liked products"
+                    alt="Відкрити обране"
                     width={24}
                     height={24}
                   />
@@ -105,7 +105,7 @@ export default function ShopNav({
                 >
                   <Image
                     src="/shop/cart.png"
-                    alt="Shopping cart"
+                    alt="Відкрити кошик"
                     width={24}
                     height={24}
                   />
@@ -140,7 +140,7 @@ export default function ShopNav({
                 >
                   <Image
                     src="/shop/search.png"
-                    alt="Search button"
+                    alt="Пошук товарів"
                     width={18}
                     height={18}
                     className={styles.searchInShopListLoopImg}

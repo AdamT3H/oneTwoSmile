@@ -359,6 +359,15 @@
     isolation: isolate;
 }
 
+.emailLink {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.emailLink:hover {
+  color: #2e2e2e;
+}
+
 /* ===== Нижній рядок ===== */
 .footerBottom {
     display: flex;

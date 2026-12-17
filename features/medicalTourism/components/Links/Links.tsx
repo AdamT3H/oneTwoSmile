@@ -30,7 +30,7 @@ export default function Links({
             <div className={styles.imageWrapper}>
               <Image
                 src={item.photo}
-                alt={item.name}
+                alt={`Фотографія напрямку: ${item.name}`}
                 fill
                 className={styles.image}
               />

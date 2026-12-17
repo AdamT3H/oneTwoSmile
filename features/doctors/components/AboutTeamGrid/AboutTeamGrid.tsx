@@ -62,7 +62,7 @@ export default function AboutTeamGrid({
               <div className={styles.photoWrapper}>
                 <Image
                   src={member.image_url}
-                  alt={member.translation.name}
+                  alt={`${member.translation.name} — лікар клініки One Two Smile`}
                   fill
                   className={styles.photo}
                 />

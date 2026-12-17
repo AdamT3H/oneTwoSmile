@@ -75,7 +75,7 @@ export default function LikeDrawerContext({
                     <Link href={`/${locale}/shop/product/${product.id}`}>
                       <Image
                         src={product.main_image_url}
-                        alt={product.title || "—"}
+                        alt={product.title ? `Фотографія товару: ${product.title}` : "Фотографія товару"}
                         width={90}
                         height={90}
                         className={styles.productImage}
