@@ -46,7 +46,7 @@ function Reviews() {
 
   return (
     <section className="page-section">
-      <div className={styles.container}>
+      <div className={`page-content ${styles.container}`}>
         <div className={styles.introSection}>
           <p className={styles.lead}>{t("lead")}</p>
           <div className={styles.underline}></div>
